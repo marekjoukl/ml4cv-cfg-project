@@ -1,0 +1,11 @@
+#!/bin/bash
+#SBATCH --job-name=gpu_test          # name shown in the queue
+#SBATCH --output=gpu_test.out        # where stdout/stderr get written
+#SBATCH --partition=acltr            # student GPU queue (not scavenge)
+#SBATCH --gres=gpu:1                 # ONE GPU, any type that is free
+#SBATCH --cpus-per-task=1            # one CPU core
+#SBATCH --nodes=1                    # one machine
+#SBATCH --time=00:05:00              # 5 min limit; short jobs get slotted in sooner
+
+hostname                             # print which machine we got
+nvidia-smi                           # print GPU status

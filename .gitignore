@@ -1,0 +1,19 @@
+# local-only notes (design doc)
+docs/
+
+# generated images and tables (large, reproducible)
+results/
+
+# SLURM job output
+*.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# macOS and editors
+.DS_Store
+.vscode/
+*.swp
