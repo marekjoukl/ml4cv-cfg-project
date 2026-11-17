@@ -1,6 +1,15 @@
 #!/bin/bash
+# PURPOSE:      Check that a job can get a GPU in acltr and that the driver works.
+#               First thing to run on a new account.
+# USAGE:        sbatch jobs/gpu_test.job   (from the repo root)
+# INPUTS:       none
+# OUTPUTS:      logs/gpu_test.out: node name + nvidia-smi (its header shows the driver's max CUDA version)
+# RUNTIME:      < 1 min, plus queue wait
+# RERUN:        safe; overwrites logs/gpu_test.out
+# REQUIRES:     nothing
+# SIDE EFFECTS: none
 #SBATCH --job-name=gpu_test          # name shown in the queue
-#SBATCH --output=gpu_test.out        # where stdout/stderr get written
+#SBATCH --output=logs/gpu_test.out   # where stdout/stderr get written
 #SBATCH --partition=acltr            # student GPU queue (not scavenge)
 #SBATCH --gres=gpu:1                 # ONE GPU, any type that is free
 #SBATCH --cpus-per-task=1            # one CPU core

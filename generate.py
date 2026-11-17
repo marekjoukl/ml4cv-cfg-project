@@ -1,0 +1,229 @@
+"""Generate the image grid for one model: prompts x guidance scales x seeds.
+
+    python generate.py --model zimage            # full run, settings from MODELS below
+    python generate.py --model sd15 --prompt-ids s1 c1 --seeds 0 --scales 1 7.5   # quick test
+
+Outputs go to results/<model>/:
+    images/<prompt_id>_seed<seed>_w<w>.png   one image per combination
+    grids/<prompt_id>.png                    rows = seeds, columns = scales (for looking, not scoring)
+    generation.csv                           one row per image: settings, time, peak GPU memory
+    run_config.json                          everything needed to describe the run in the report
+
+Images that already exist are skipped, so a job that was cut off or bumped from the queue can be
+resubmitted and continues where it stopped.
+
+Guidance convention (README): pred = pred_uncond + w * (pred_cond - pred_uncond); w = 1 is no
+guidance. SD 1.5 takes w directly. Z-Image computes cond + g * (cond - uncond), i.e. g = w - 1.
+"""
+
+import argparse
+import csv
+import json
+import os
+import platform
+import time
+from pathlib import Path
+
+import diffusers
+import torch
+import transformers
+from PIL import Image
+
+MODELS = {
+    "sd15": {
+        "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+        "scales": [1, 2, 4, 7.5, 10, 15, 20],
+        "size": 512,
+        "steps": 30,
+        "dtype": torch.float16,
+        "sampler": "DDIM (eta = 0)",
+    },
+    "zimage": {
+        "repo": "Tongyi-MAI/Z-Image",
+        "scales": [1, 2, 3, 4, 5, 7, 10],
+        "size": 1024,
+        "steps": 30,
+        "dtype": torch.bfloat16,
+        "sampler": "flow-matching Euler (pipeline default)",
+    },
+}
+SEEDS = [0, 1, 2, 3]
+
+CSV_FIELDS = [
+    "model", "prompt_id", "category", "challenge", "prompt", "seed", "w",
+    "pipeline_guidance_scale", "steps", "height", "width", "seconds", "peak_mem_gb", "file",
+]
+
+
+def read_prompts(path):
+    """prompts.csv, skipping '#' comment lines."""
+    with open(path, newline="") as f:
+        rows = csv.DictReader(line for line in f if not line.lstrip().startswith("#"))
+        return [r for r in rows if r["prompt"].strip()]
+
+
+def pipeline_scale(model, w):
+    """Convert the standard CFG weight w to the value the pipeline expects."""
+    return w - 1.0 if model == "zimage" else float(w)
+
+
+def load_pipeline(model, repo, device, offload):
+    cfg = MODELS[model]
+    if model == "sd15":
+        from diffusers import DDIMScheduler, StableDiffusionPipeline
+        kwargs = {"dtype": cfg["dtype"] if device == "cuda" else torch.float32,
+                  # the safety checker blacks out false positives; our prompts are harmless
+                  "safety_checker": None, "requires_safety_checker": False}
+        if repo == cfg["repo"]:
+            kwargs["variant"] = "fp16"          # env.job only downloads the fp16 weights
+        pipe = StableDiffusionPipeline.from_pretrained(repo, **kwargs)
+        pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)
+    else:
+        from diffusers import ZImagePipeline
+        pipe = ZImagePipeline.from_pretrained(repo, dtype=cfg["dtype"])
+
+    if offload:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
+    pipe.set_progress_bar_config(disable=True)
+    return pipe
+
+
+def generate(pipe, model, prompt, w, seed, steps, size):
+    kwargs = {
+        "prompt": prompt,
+        "height": size,
+        "width": size,
+        "num_inference_steps": steps,
+        "guidance_scale": pipeline_scale(model, w),
+        # CPU generator: the starting noise is identical on every GPU type
+        "generator": torch.Generator("cpu").manual_seed(seed),
+    }
+    if model == "zimage":
+        kwargs["cfg_normalization"] = False
+    return pipe(**kwargs).images[0]
+
+
+def save_grid(paths, rows, cols, out_path, thumb=256):
+    grid = Image.new("RGB", (cols * thumb, rows * thumb), "white")
+    for i, p in enumerate(paths):
+        if p.exists():
+            grid.paste(Image.open(p).convert("RGB").resize((thumb, thumb)),
+                       ((i % cols) * thumb, (i // cols) * thumb))
+    grid.save(out_path)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--model", choices=MODELS, required=True)
+    p.add_argument("--prompts", default="prompts.csv")
+    p.add_argument("--prompt-ids", nargs="+", help="only these prompt ids (default: all)")
+    p.add_argument("--scales", type=float, nargs="+", help="override the model's scales (standard w)")
+    p.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
+    p.add_argument("--steps", type=int, help="override the model's number of steps")
+    p.add_argument("--size", type=int, help="override the model's resolution")
+    p.add_argument("--out", help="output folder (default: results/<model>)")
+    p.add_argument("--model-id", help="override the Hugging Face repo (e.g. a tiny test model)")
+    p.add_argument("--offload", choices=["auto", "on", "off"], default="auto",
+                   help="CPU-offload idle submodels; auto = only Z-Image on GPUs under 40 GB")
+    p.add_argument("--no-warmup", action="store_true", help="skip the untimed warm-up image")
+    args = p.parse_args()
+
+    cfg = MODELS[args.model]
+    scales = args.scales or cfg["scales"]
+    if min(scales) < 1:
+        raise SystemExit("scales are standard CFG weights w and must be >= 1")
+    steps = args.steps or cfg["steps"]
+    size = args.size or cfg["size"]
+    repo = args.model_id or cfg["repo"]
+    out = Path(args.out or f"results/{args.model}")
+    (out / "images").mkdir(parents=True, exist_ok=True)
+    (out / "grids").mkdir(exist_ok=True)
+
+    prompts = read_prompts(args.prompts)
+    if args.prompt_ids:
+        unknown = set(args.prompt_ids) - {r["id"] for r in prompts}
+        if unknown:
+            raise SystemExit(f"unknown prompt ids: {sorted(unknown)}")
+        prompts = [r for r in prompts if r["id"] in args.prompt_ids]
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    gpu = torch.cuda.get_device_name(0) if device == "cuda" else platform.processor() or "cpu"
+    gpu_gb = torch.cuda.get_device_properties(0).total_memory / 1024**3 if device == "cuda" else 0
+    offload = device == "cuda" and (
+        args.offload == "on" or (args.offload == "auto" and args.model == "zimage" and gpu_gb < 39))
+    print(f"{args.model} on {gpu} ({gpu_gb:.0f} GB), offload={offload}", flush=True)
+
+    t0 = time.perf_counter()
+    pipe = load_pipeline(args.model, repo, device, offload)
+    load_s = time.perf_counter() - t0
+    print(f"model loaded in {load_s:.1f}s", flush=True)
+
+    if not args.no_warmup:                      # first call pays one-time GPU setup costs
+        generate(pipe, args.model, "warm-up", 4.0, 0, 2, size)
+
+    (out / "run_config.json").write_text(json.dumps({
+        "model": args.model, "repo": repo, "scales": scales, "seeds": args.seeds,
+        "steps": steps, "size": size, "sampler": cfg["sampler"], "dtype": str(cfg["dtype"]),
+        "negative_prompt": "", "guidance_convention": "standard w; Z-Image gets w - 1",
+        "generator": "torch.Generator('cpu')", "prompts": prompts,
+        "gpu": gpu, "offload": offload, "model_load_seconds": round(load_s, 1),
+        "torch": torch.__version__, "diffusers": diffusers.__version__,
+        "transformers": transformers.__version__,
+        "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+    }, indent=2))
+
+    csv_path = out / "generation.csv"
+    new_csv = not csv_path.exists()
+    total = len(prompts) * len(args.seeds) * len(scales)
+    n = 0
+    with open(csv_path, "a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
+        if new_csv:
+            writer.writeheader()
+
+        for row in prompts:
+            paths = []
+            for seed in args.seeds:
+                for w in scales:
+                    n += 1
+                    name = f"{row['id']}_seed{seed}_w{w:g}.png"
+                    path = out / "images" / name
+                    paths.append(path)
+                    if path.exists():
+                        print(f"[{n}/{total}] skip {name}", flush=True)
+                        continue
+
+                    if device == "cuda":
+                        torch.cuda.reset_peak_memory_stats()
+                        torch.cuda.synchronize()
+                    t = time.perf_counter()
+                    image = generate(pipe, args.model, row["prompt"], w, seed, steps, size)
+                    if device == "cuda":
+                        torch.cuda.synchronize()
+                    secs = time.perf_counter() - t
+                    peak = torch.cuda.max_memory_allocated() / 1024**3 if device == "cuda" else 0.0
+
+                    # write under a temporary name, then rename: if the job is killed mid-write,
+                    # no half-written file is left under the final name (which resume would skip)
+                    tmp = path.with_suffix(".tmp.png")
+                    image.save(tmp)
+                    tmp.replace(path)
+                    writer.writerow({
+                        "model": args.model, "prompt_id": row["id"], "category": row["category"],
+                        "challenge": row["challenge"], "prompt": row["prompt"], "seed": seed, "w": w,
+                        "pipeline_guidance_scale": pipeline_scale(args.model, w), "steps": steps,
+                        "height": size, "width": size, "seconds": round(secs, 2),
+                        "peak_mem_gb": round(peak, 2), "file": f"images/{name}",
+                    })
+                    f.flush()
+                    print(f"[{n}/{total}] {name}  {secs:.1f}s  peak {peak:.1f} GB", flush=True)
+
+            save_grid(paths, len(args.seeds), len(scales), out / "grids" / f"{row['id']}.png")
+
+    print(f"done -> {out}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

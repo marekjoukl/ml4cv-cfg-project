@@ -1,0 +1,41 @@
+#!/bin/bash
+# PURPOSE:      Generate the CFG image grid (prompts × guidance scales × seeds) for Stable Diffusion 1.5.
+# USAGE:        sbatch jobs/generate_sd15.job                     (from the repo root)
+#               sbatch jobs/generate_sd15.job --prompt-ids s1 --seeds 0 --scales 1 7.5   # quick test
+#               Extra arguments go to generate.py (see python generate.py --help).
+# INPUTS:       prompts.csv; model in $HOME/hf_cache
+# OUTPUTS:      results/sd15/: images/, grids/, generation.csv, run_config.json; log logs/cfg_sd15_<jobid>.out
+# RUNTIME:      ~15 min on A100 40GB (estimate)
+# RERUN:        safe; finished images are skipped, so resubmitting continues an interrupted run.
+#               To regenerate from scratch, delete results/sd15/ first.
+# REQUIRES:     env.job has completed ("ENV OK" in logs/cfg_env.out)
+# SIDE EFFECTS: writes only under results/sd15/ and ~/tmp; no downloads (HF_HUB_OFFLINE=1)
+#SBATCH --job-name=cfg_sd15
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --partition=acltr            # busy? sbatch -p scavenge ... (same GPUs + group nodes)
+# Fixed GPU type, so a resumed run stays on the same type and only w changes between images.
+# GPUs that can run SD 1.5 (fp16, ~4 GB); override with sbatch --gres=gpu:<type>:1
+#   acltr + scavenge:  a100_40gb (cn13, 4x)   a100_80gb (cn7, 1x)   a30 (cn7 4x, cn18 2x)
+#                      v100 (cn3-6, 15x)   rtx8000 (cn12, 2x)
+#   scavenge only:     l40s (cn19, 4x)   rtx6000 (cn10, 2x, RTX 6000 Ada)   h100 (cn11, 2x)   a30 (cn9, 2x)
+#   not recommended:   gtx1080ti (cn16-17; fp16 is very slow on this generation)
+#SBATCH --gres=gpu:a100_40gb:1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G                    # SD 1.5 weights are ~2 GB
+#SBATCH --nodes=1
+#SBATCH --time=01:00:00
+#SBATCH --requeue                    # if bumped (scavenge), back into the queue; generate.py resumes
+#SBATCH --open-mode=append           # keep the log of earlier attempts
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+
+mkdir -p $HOME/tmp
+export TMPDIR=$HOME/tmp TMP=$HOME/tmp TEMP=$HOME/tmp TMP_DIR=$HOME/tmp
+export HF_HOME=$HOME/hf_cache        # models downloaded by env.job
+export HF_HUB_OFFLINE=1              # never download during a GPU job
+
+echo "== $(hostname)  job $SLURM_JOB_ID  partition $SLURM_JOB_PARTITION"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+
+$HOME/envs/cfg/bin/python generate.py --model sd15 "$@"
