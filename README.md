@@ -18,29 +18,28 @@ diversity across seeds and visual quality.
 | Sampler | DDIM | flow-matching Euler |
 
 - **Guidance scale:** `pred = pred_uncond + w * (pred_cond - pred_uncond)`, so `w = 1` means no
-  guidance. Z-Image's pipeline takes `w - 1` as its argument; the code converts.
-- **Prompts:** 10 fixed prompts, 5 simple and 5 complex, in `prompts.csv`.
-- **Seeds:** 4 fixed seeds, reused for every prompt and scale, so each row of images differs only
-  in `w`.
+  guidance. Z-Image's pipeline takes `w - 1`; the code converts.
+- **Prompts:** 10 fixed prompts in `prompts.csv`, 5 simple and 5 complex.
+- **Seeds:** 4 fixed seeds, reused for every prompt and scale, so images differ only in `w`.
 - **Alignment:** cosine similarity between image and prompt from CLIP ViT-B/32.
 - **Diversity:** mean pairwise distance between the four seeds' images in CLIP image space.
 
 Per model: 10 prompts × 7 scales × 4 seeds = 280 images.
 
-## Layout
+## Status
 
-    jobs/        SLURM job files for the ITU HPC cluster
-    results/     generated images and tables (not in git)
+| Task | Status | Owner |
+|---|---|---|
+| Cluster setup + generation code | written, not yet run | |
+| Prompts | draft | |
+| Generate images | to do | |
+| Scoring + analysis | to do | |
+| Report | to do | both |
 
-`prompts.csv`, `generate.py`, `score.py` and `analyze.py` are added as they are written.
+## Running
 
-## Running on the ITU HPC cluster
+    sbatch jobs/env.job              # once: environment + model downloads
+    sbatch jobs/generate_sd15.job    # -> results/sd15/
+    sbatch jobs/generate_zimage.job  # -> results/zimage/
 
-Log in from ITU++/eduroam or the VPN: `ssh <itu-username>@hpc.itu.dk`. Everything heavy, including
-the install, runs as a job, not on the login node.
-
-    mkdir -p $HOME/tmp
-    sbatch jobs/gpu_test.job     # checks that you can get a GPU; output in gpu_test.out
-    sbatch jobs/env.job          # installs the Python environment; output in cfg_env.out
-
-The environment is a Python venv at `$HOME/envs/cfg`.
+Details are in the header of each job file and in `python generate.py --help`.

@@ -1,0 +1,14 @@
+# DRAFT: proposed prompts, for the group to edit before the real runs.
+# simple  = one subject, at most one attribute, no relations between objects, no text to render.
+# complex = targets one known failure of text-to-image models (see the challenge column).
+id,category,challenge,prompt
+s1,simple,,a red apple on a wooden table
+s2,simple,,a lighthouse on a cliff at sunset
+s3,simple,,a cat sleeping on a sofa
+s4,simple,,a bowl of ramen
+s5,simple,,a watercolor painting of a sailboat
+c1,complex,counting + spatial,"three blue cubes stacked on top of a yellow sphere, studio lighting, white background"
+c2,complex,attribute binding,a red cup next to a green book on a white desk
+c3,complex,spatial relation,"a dog to the left of a cat, both sitting on a blue carpet"
+c4,complex,text rendering,"a wooden sign that says ""OPEN"" hanging on a cafe door"
+c5,complex,counting,five yellow balloons tied to a red mailbox
