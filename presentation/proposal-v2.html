@@ -208,7 +208,7 @@ nav span{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums;col
 <!-- 4 prompts -->
 <section class="slide" aria-label="Prompts">
  <div class="frame"><div class="in">
-  <h2>Five easy prompts and five that models are known to get wrong</h2>
+  <h2>5 simple and 5 complex prompts</h2>
   <div class="prompts">
    <div><h3>Simple</h3><ol>
     <li class="q">a red apple on a wooden table</li>
@@ -238,7 +238,6 @@ nav span{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums;col
    <div><h3>Diversity</h3><p>Do different seeds still give different images?</p><p class="small">Mean pairwise distance of the four seeds' images in CLIP image space. One number per prompt and scale.</p></div>
    <div class="open"><h3>Visual quality</h3><p>Does it still look like a good picture?</p><p class="small">Not settled. FID needs thousands of images; we have 280 per model.</p></div>
   </div>
-  <p class="small">Dashed curves are hypotheses, not data. Magenta: over-guided, <span class="m">w</span> &gt; 10.</p>
  </div></div>
 </section>
 
@@ -344,18 +343,20 @@ $('wvec').oninput=e=>drawVec(+e.target.value);drawVec(4);
 /* expected curves (hypotheses), one under each metric */
 const L=Math.log,xs=w=>30+260*L(w)/L(20),ys=v=>110-90*v;
 const curves=[
-  ['rises fast, then flattens',w=>.92*(1-Math.exp(-(w-1)/2.2))-(w>12?.012*(w-12):0)],
-  ['falls steadily',w=>.9/(1+.32*(w-1))+.05],
-  ['peaks, then degrades',w=>.08+.84*Math.exp(-((L(w)-L(5.5))**2)/(2*.6**2))]];
+  ['rises fast, then flattens','CLIP score',w=>.92*(1-Math.exp(-(w-1)/1.2))],
+  ['falls steadily','CLIP distance',w=>.9/(1+.32*(w-1))+.05],
+  ['peaks, then degrades','quality',w=>.08+.84*Math.exp(-((L(w)-L(5.5))**2)/(2*.6**2))]];
 const pts=(f,a,b)=>{let s=[];for(let w=a;w<=b+1e-9;w+=.1)s.push(xs(w).toFixed(1)+','+ys(f(w)).toFixed(1));return s.join(' ')};
-[...$('measure').children].forEach((card,i)=>{const [d,f]=curves[i];card.insertAdjacentHTML('beforeend',
-`<svg viewBox="0 0 300 140" role="img" aria-label="Expected: ${d} as w increases">
+[...$('measure').children].forEach((card,i)=>{const [d,yl,f]=curves[i];card.insertAdjacentHTML('beforeend',
+`<svg viewBox="0 0 300 160" role="img" aria-label="Expected ${yl}: ${d} as w increases">
  <line x1="30" y1="110" x2="290" y2="110" stroke="var(--ink)" stroke-width="1.5"/>
  <line x1="30" y1="14" x2="30" y2="110" stroke="var(--ink)" stroke-width="1.5"/>
  <polyline points="${pts(f,1,10)}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
  <polyline points="${pts(f,10,20)}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
  ${[1,4,10,20].map(w=>`<text x="${xs(w)}" y="128" text-anchor="middle" font-size="13" style="font-family:var(--math)" font-style="italic">${w}</text>`).join('')}
  <text x="36" y="12" font-size="13" style="fill:var(--mid)">expected: ${d}</text>
+ <text transform="translate(18 62) rotate(-90)" text-anchor="middle" font-size="13">${yl}</text>
+ <text x="160" y="152" text-anchor="middle" font-size="13">guidance scale <tspan style="font-family:var(--math)" font-style="italic">w</tspan></text>
 </svg>`)});
 }
 </script>
