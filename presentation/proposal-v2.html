@@ -42,16 +42,19 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 .hero{background:var(--prussian);color:#F6F7F5}
 .hero .art{position:absolute;inset:0;overflow:hidden;
   background:radial-gradient(60% 80% at 78% 30%,#3F78B8 0,transparent 70%),radial-gradient(50% 60% at 15% 90%,#2A5C99 0,transparent 70%),var(--prussian)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
-.hero .in{justify-content:space-between}
-.hero h1{font-size:calc(var(--s)*8.6);font-weight:800;letter-spacing:-.045em;line-height:.92;color:#F6F7F5}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--s)*37);grid-template-rows:auto 1fr auto auto;gap:calc(var(--s)*1.6) calc(var(--s)*4)}
+.hero h1{font-size:calc(var(--s)*6.8);font-weight:800;letter-spacing:-.045em;line-height:.92;color:#F6F7F5}
+.shot{grid-column:2;grid-row:1/5;align-self:center;margin:0}
+.shot .imgs{position:relative;aspect-ratio:1;border-radius:3px;overflow:hidden;background:#0E2C55}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.shot img.on{opacity:1}
+.shot figcaption{font-size:max(12px,calc(var(--s)*1.1));color:#BFD0E4;margin-top:calc(var(--s)*.6);line-height:1.35}
+.stops{grid-column:2;display:flex;justify-content:space-between;font-family:var(--math);font-style:italic;font-size:max(13px,calc(var(--s)*1.35));color:#BFD0E4;margin-top:-4px}
 .hero .sub{font-size:max(16px,calc(var(--s)*2));max-width:38ch;color:#DCE6F2;margin-top:calc(var(--s)*2)}
-.badge{display:inline-block;margin-top:calc(var(--s)*2);padding:calc(var(--s)*.5) calc(var(--s)*1.2);border:1.5px solid #BFD0E4;border-radius:99px;
-  font-size:max(13px,calc(var(--s)*1.3));color:#F6F7F5}
-.dial{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--s)*.6) calc(var(--s)*2.4);align-items:center;max-width:calc(var(--s)*58)}
+.dial{grid-row:3;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--s)*.6) calc(var(--s)*2.4);align-items:center;max-width:calc(var(--s)*58)}
 .dial output{font-size:max(26px,calc(var(--s)*3.6));grid-row:span 2;min-width:4.6ch;color:#F6F7F5}
 .dial .cap{font-size:max(14px,calc(var(--s)*1.35));color:#DCE6F2;min-height:2.8em}
-.meta{position:absolute;right:calc(var(--s)*6.4);bottom:calc(var(--s)*6);text-align:right;font-size:max(13px,calc(var(--s)*1.25));color:#BFD0E4;line-height:1.45}
+.meta{grid-row:4;margin:0;font-size:max(13px,calc(var(--s)*1.2));color:#BFD0E4;line-height:1.45}
 input[type=range]{width:100%;height:44px;background:none;accent-color:var(--mid);cursor:pointer}
 .hero input[type=range]{accent-color:#F6F7F5}
 
@@ -111,7 +114,8 @@ nav span{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums;col
   .in{position:relative;padding:44px 20px 64px}
   .cols,.prompts,.measure,.asks{grid-template-columns:minmax(0,1fr)}
   .shots img{height:auto;width:100%}
-  .meta{position:static;text-align:left;padding:0 20px 40px}
+  .hero .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .shot,.dial,.meta{grid-column:1;grid-row:auto}
   .hero h1{font-size:12.4cqw}
   nav{display:none}
 }
@@ -123,21 +127,29 @@ nav span{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums;col
 <!-- 1 topic + status in one line -->
 <section class="slide hero" aria-label="Title">
  <div class="frame">
-  <div class="art" id="art"><canvas id="noise" width="320" height="180" aria-hidden="true"></canvas></div>
+  <div class="art"></div>
   <div class="in">
    <div>
-    <h1 id="ttl">Classifier&#8209;free<br>guidance</h1>
+    <h1>Classifier&#8209;free<br>guidance</h1>
     <p class="sub">What the guidance scale does to the images a text-to-image diffusion model makes, and where more of it stops helping.</p>
-    <span class="badge">Status: in progress. The pipeline works, the full runs are next.</span>
    </div>
+   <figure class="shot">
+    <div class="imgs" id="shots">
+     <img class="on" src="img/apple-w1.jpg" alt="Z-Image output at w = 1: an apple among posters and newspaper" data-w="1">
+     <img src="img/apple-w4.jpg" alt="Z-Image output at w = 4: one clean red apple on a wooden table" data-w="4">
+     <img src="img/apple-w8.jpg" alt="Z-Image output at w = 8: almost the same apple, a little more contrast" data-w="8">
+    </div>
+    <figcaption><span class="q">a red apple on a wooden table</span><br>Real Z-Image output, seed 0, test run.</figcaption>
+   </figure>
    <div class="dial">
-    <output id="wout" class="m" for="wdial">w = 7.5</output>
+    <output id="wout" class="m" for="wdial">w = 1</output>
     <label class="small" for="wdial" style="color:#BFD0E4">Guidance scale, drag to change</label>
-    <input id="wdial" type="range" min="1" max="20" step="0.5" value="7.5" style="grid-column:2">
+    <div style="grid-column:2"><input id="wdial" type="range" min="0" max="2" step="1" value="0" aria-label="Guidance scale: w = 1, 4 or 8">
+     <div class="stops" aria-hidden="true"><span>1</span><span>4</span><span>8</span></div></div>
     <span></span><span class="cap" id="wcap"></span>
    </div>
+   <p class="meta">Machine Learning for Computer Vision, topic 4<br>IT University of Copenhagen<br>Group Agrofert</p>
   </div>
-  <p class="meta">Machine Learning for Computer Vision, topic 4<br>IT University of Copenhagen<br>Group Agrofert</p>
  </div>
 </section>
 
@@ -300,29 +312,15 @@ show();
 const start=parseInt(location.hash.slice(1));
 if(start>1)addEventListener('load',()=>go(start-1,true));
 
-/* title: the title is "guided" */
-const cv=$('noise'),cx=cv.getContext('2d'),img=cx.createImageData(cv.width,cv.height);
-for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=v*.75;img.data[i+1]=v*.85;img.data[i+2]=v;img.data[i+3]=255}
-cx.putImageData(img,0,0);
-const ttl=$('ttl'),art=$('art'),wout=$('wout'),wcap=$('wcap'),dial=$('wdial');
-const cap=w=>w<1.5?'No guidance. The image barely follows the prompt and often comes out incoherent.'
-  :w<5?'Light guidance. Closer to the prompt, still varied across seeds.'
-  :w<=10?'The usual range. Stable Diffusion 1.5 defaults to 7.5.'
-  :'Over-guided. Colours saturate, contrast burns in, seeds start to look alike.';
-const paint=w=>{
-  const W=ttl.closest('.frame').clientWidth,t=Math.min(1,(w-1)/6.5),o=Math.max(0,Math.min(1,(w-7.5)/12.5));
-  const off=o*W*.004;
-  ttl.style.filter=`blur(${((1-t)**2*W*.011).toFixed(2)}px)`;
-  ttl.style.opacity=(.35+.65*t).toFixed(2);
-  ttl.style.textShadow=o?`${off}px 0 #FF3D8B,${-off}px 0 #3DE0FF,0 0 ${off*4}px rgba(255,61,139,.55)`:'none';
-  cv.style.opacity=(.85*(1-t)**1.3).toFixed(2);
-  art.style.filter=`contrast(${1+o*1.3}) saturate(${1+o*3})`;
-  wout.textContent='w = '+w;wcap.textContent=cap(w);
-};
-dial.oninput=()=>paint(+dial.value);
-if(reduce||start>1)paint(7.5);
-else{paint(1);let t0=null;const step=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/1800),e=1-(1-k)**3,w=Math.round((1+e*6.5)*2)/2;paint(w);dial.value=w;if(k<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),350)}
-new ResizeObserver(()=>paint(+dial.value)).observe(ttl);
+/* title: real test images. Only w = 1, 4 and 8 were generated, so the slider snaps to those three
+   instead of blending between them, which would show images the model never made. */
+const WS=[1,4,8],dial=$('wdial'),shots=[...$('shots').children];
+const cap={1:'No guidance. A complete image, but the prompt barely steers it: posters and newspaper around the apple.',
+  4:'Light guidance. One clean apple on a wooden table, as asked.',
+  8:'Almost the same image as at 4, with a little more contrast and colour.'};
+const setW=()=>{const w=WS[+dial.value];shots.forEach(im=>im.classList.toggle('on',+im.dataset.w===w));
+  $('wout').textContent='w = '+w;$('wcap').textContent=cap[w]};
+dial.oninput=setW;setW();
 
 /* explainer: vector diagram */
 const vec=$('vec'),U=[48,300],D=[52,-24];
