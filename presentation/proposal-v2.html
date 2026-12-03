@@ -159,12 +159,12 @@ nav span{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums;col
   <h2>One number decides how hard the model follows the prompt</h2>
   <div class="cols">
    <div style="display:grid;gap:calc(var(--s)*1.6)">
-    <p>At every denoising step the model predicts the noise twice: once with the prompt, once without. The final prediction starts from the unconditional one and steps <span class="m">w</span> times along the difference.</p>
+    <p>At each denoising step the model predicts the noise twice: conditional (with the prompt) and unconditional (without). <span class="m">w</span> sets how far to move from the unconditional prediction in the direction of the conditional one.</p>
     <div class="formula" aria-label="epsilon tilde equals epsilon unconditional plus w times epsilon conditional minus epsilon unconditional"><i>ε̃</i> = <i>ε</i><sub>∅</sub> + <i>w</i> (<i>ε</i><sub>c</sub> − <i>ε</i><sub>∅</sub>)</div>
     <ul class="plain">
-     <li><span class="m">w</span> = 1 is the plain conditional model: no guidance.</li>
-     <li><span class="m">w</span> &gt; 1 steps past it, away from “any image” and towards “this prompt”.</li>
-     <li>Two model passes per step, so guidance doubles the time per image.</li>
+     <li><span class="m">w</span> = 1: no guidance, only the conditional prediction.</li>
+     <li>Higher <span class="m">w</span>: the image follows the prompt more closely.</li>
+     <li>Two forward passes per step, so twice the time per image.</li>
     </ul>
    </div>
    <div class="fig">
