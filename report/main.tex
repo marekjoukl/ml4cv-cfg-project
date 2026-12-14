@@ -1,0 +1,131 @@
+% Report for the ML4CV exam project, topic 4. This file is an OUTLINE: every list below says what
+% the section must contain. Replace each list with text.
+%
+% Rules from the course (project description):
+%   - at most 6 pages, with figures and tables; references and appendix do not count
+%   - structure: Introduction, Methods, Experiments, Discussion, Conclusions, References
+%   - cite every paper, model, library and code source, with version or access date
+%
+% Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%         The reference style IEEEtran.bst comes with Overleaf and with a full TeX Live. This folder
+%         can be uploaded to Overleaf as it is.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\begin{document}
+
+\title{Investigating Classifier-Free Guidance in Text-to-Image Diffusion Models}   % working title
+
+\author{\IEEEauthorblockN{Name Surname}
+\IEEEauthorblockA{\textit{IT University of Copenhagen}\\
+Copenhagen, Denmark \\
+e-mail}
+\and
+\IEEEauthorblockN{Name Surname}
+\IEEEauthorblockA{\textit{IT University of Copenhagen}\\
+Copenhagen, Denmark \\
+e-mail}
+\and
+\IEEEauthorblockN{Name Surname}
+\IEEEauthorblockA{\textit{IT University of Copenhagen}\\
+Copenhagen, Denmark \\
+e-mail}
+}
+
+\maketitle
+
+\begin{abstract}
+Write this last, in 4 to 6 sentences: the question, what we did, the main result, the main limit.
+\end{abstract}
+
+
+\section{Introduction}
+\label{sec:intro}
+\begin{itemize}
+  \item Text-to-image diffusion models and why the prompt alone steers them weakly \cite{rombach2022ldm}.
+  \item Classifier-free guidance \cite{ho2021cfg}: one number, the guidance scale $w$, sets how hard the image is pushed towards the prompt.
+  \item The known trade-off: better match to the prompt against less variety and, at high $w$, worse pictures.
+  \item Our three questions: (1) how do alignment, diversity and quality change with $w$; (2) is there a best $w$, and is it the same for an older and a newer model; (3) does guidance fix hard prompts?
+  \item What we did, in two sentences.
+\end{itemize}
+
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Classifier-free guidance}
+\begin{itemize}
+  \item Training: the prompt is sometimes dropped, so one network gives a prediction with and without the prompt.
+  \item Sampling: the two predictions are combined at every step,
+  \begin{equation}
+    \tilde{\epsilon} = \epsilon_{\varnothing} + w \, (\epsilon_{c} - \epsilon_{\varnothing}) ,
+    \label{eq:cfg}
+  \end{equation}
+  so $w = 1$ is the model without guidance. Say which convention each library uses (Z-Image takes $w - 1$).
+\end{itemize}
+
+\subsection{Models}
+\begin{itemize}
+  \item Stable Diffusion 1.5: latent diffusion with a U-Net \cite{rombach2022ldm}, DDIM sampler \cite{song2021ddim}, 30 steps, $512 \times 512$.
+  \item Z-Image (base): transformer trained with flow matching, 30 steps, $1024 \times 1024$. Why this model, and why not a distilled one.
+\end{itemize}
+
+\subsection{Measures}
+\begin{itemize}
+  \item Alignment: CLIPScore \cite{hessel2021clipscore} with CLIP ViT-B/32 \cite{radford2021clip}.
+  \item Diversity: mean pairwise distance between the seeds' images in CLIP image space.
+  \item Colour saturation and contrast of each image.
+  \item Blind rating by the three authors: quality from 1 to 5, and for the complex prompts a yes or no to one fixed question. Describe the procedure (random order, scale hidden).
+\end{itemize}
+
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Setup}
+\begin{itemize}
+  \item Prompts: 5 simple and 5 complex, with the rule that separates them; the categories follow GenEval \cite{ghosh2023geneval}. One table.
+  \item Scales $w \in \{1, 2, 3, 4, 5, 7.5, 10, 15, 20\}$, 4 seeds, so 360 images per model. Everything except $w$ is fixed; the same seed gives the same starting noise.
+  \item Hardware, library versions, run time.
+\end{itemize}
+
+\subsection{Results}
+\begin{itemize}
+  \item Figure: alignment, diversity, saturation and rated quality against $w$, for both models.
+  \item Figure: simple against complex prompts.
+  \item Figure: share of correct images against $w$ for each kind of complex prompt.
+  \item Figure: one image grid (seeds by scales).
+  \item Check of the metric (own prompt against other prompts), agreement between the raters, and the best $w$ by the rule we fixed before the results.
+\end{itemize}
+
+
+\section{Discussion}
+\label{sec:discussion}
+\begin{itemize}
+  \item What we expected and what we saw. Where is the turning point, and is it the same for both models?
+  \item What guidance fixes and what it does not (counting, position, text).
+  \item Limits: one prompt for each kind of complex prompt, 4 seeds, CLIP is weak on counting and position, the two models differ in more than their network, the raters are the authors.
+  \item Cost: with guidance, every step needs two predictions.
+\end{itemize}
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+\begin{itemize}
+  \item The answers to the three questions, in three or four sentences.
+  \item What we would do next.
+\end{itemize}
+
+
+\section*{Use of AI Tools}
+State which AI tools we used and for what. Check the course rules for the required form.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

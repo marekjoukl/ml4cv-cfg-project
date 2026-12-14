@@ -14,6 +14,14 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
+# LaTeX build files of the report (the PDF is built from report/main.tex)
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.synctex.gz
+report/main.pdf
+
 # macOS and editors
 .DS_Store
 .vscode/
