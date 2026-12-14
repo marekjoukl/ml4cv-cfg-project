@@ -9,7 +9,8 @@
 # RERUN:        safe; finished images are skipped, so resubmitting continues an interrupted run.
 #               To regenerate from scratch, delete results/zimage/ first.
 # REQUIRES:     env.job has completed ("ENV OK" in logs/cfg_env.out)
-# SIDE EFFECTS: writes only under results/zimage/ and ~/tmp; no downloads (HF_HUB_OFFLINE=1)
+# SIDE EFFECTS: writes only under results/zimage/ and ~/tmp; no model downloads (HF_HUB_OFFLINE=1);
+#               pushes results/ to the `results` branch on GitHub (jobs/push_results.sh)
 #SBATCH --job-name=cfg_zimage
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --partition=acltr            # busy? sbatch -p scavenge ... (same GPUs + group nodes)
@@ -40,3 +41,4 @@ echo "== $(hostname)  job $SLURM_JOB_ID  partition $SLURM_JOB_PARTITION"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 
 $HOME/envs/cfg/bin/python generate.py --model zimage "$@"
+bash jobs/push_results.sh            # share results/ with the group on the GitHub `results` branch
