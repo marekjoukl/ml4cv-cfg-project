@@ -1,56 +1,20 @@
 """Tests for generate.py. They need no GPU and no model download.
 
-The real pipeline (several GB of weights) is replaced by FakePipe, which records how it was
-called and returns a small single-colour image. Everything else is the real code: reading the
-prompts, the list of images, the file names, resuming, generation.csv and the grids.
+The real pipeline (several GB of weights) is replaced by FakePipe (tests/fakes.py), which records
+how it was called and returns a small single-colour image. Everything else is the real code:
+reading the prompts, the list of images, the file names, resuming, generation.csv and the grids.
 
 Run from the repo root, in an environment that has torch and diffusers:   pytest
 """
 import csv
 import json
-import sys
-from types import SimpleNamespace
 
 import pytest
 from PIL import Image
 
 import generate
-
-
-class FakePipe:
-    """Stands in for a diffusers pipeline.
-
-    The colour of the returned image depends on the seed and the guidance scale, so a test can
-    tell which image ended up where:  red = 20 + 40 * seed,  green = 10 * guidance scale.
-    """
-
-    def __init__(self):
-        self.calls = []
-
-    def __call__(self, **kwargs):
-        self.calls.append(kwargs)
-        seed = kwargs["generator"].initial_seed()
-        colour = (20 + 40 * seed, int(10 * kwargs["guidance_scale"]), 128)
-        return SimpleNamespace(images=[Image.new("RGB", (8, 8), colour)])
-
-
-@pytest.fixture
-def pipe(monkeypatch):
-    """The fake pipeline, put in place of the function that loads the real one."""
-    fake = FakePipe()
-    monkeypatch.setattr(generate, "load_pipeline", lambda *args, **kwargs: fake)
-    return fake
-
-
-def write_prompts(path, *rows):
-    path.write_text("# a comment line\nid,category,challenge,prompt\n" + "".join(row + "\n" for row in rows))
-    return path
-
-
-def run(monkeypatch, *args):
-    """Run generate.py as from the command line (without the warm-up image)."""
-    monkeypatch.setattr(sys, "argv", ["generate.py", "--no-warmup", *[str(a) for a in args]])
-    generate.main()
+from fakes import FakePipe, write_prompts
+from fakes import run_generate as run
 
 
 def image_names(out):

@@ -1,0 +1,45 @@
+#!/bin/bash
+# PURPOSE:      Score the generated images: CLIP text-image alignment, diversity across seeds,
+#               colour saturation and contrast (score.py).
+# USAGE:        sbatch jobs/score.job                 (from the repo root; scores sd15 and zimage)
+#               sbatch jobs/score.job sd15            (only one model)
+# INPUTS:       results/<model>/images from a finished generate_<model>.job; prompts.csv;
+#               CLIP ViT-B/32 in $HOME/hf_cache
+# OUTPUTS:      results/<model>/: scores.csv, diversity.csv, score_config.json; log logs/cfg_score_<jobid>.out
+# RUNTIME:      about 1 min per model, plus queue wait (a practice run of 360 images took 8 s
+#               on a laptop CPU)
+# RERUN:        safe; overwrites the three output files
+# REQUIRES:     env.job has completed; the full run of each model that is scored is complete.
+#               score.py stops if an image is missing, was made with other settings, or does
+#               not belong to the run. The full procedure is in jobs/README.md.
+# SIDE EFFECTS: writes only under results/ and ~/tmp; no model downloads (HF_HUB_OFFLINE=1);
+#               pushes results/ to the `results` branch on GitHub (jobs/push_results.sh)
+#SBATCH --job-name=cfg_score
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --partition=acltr
+#SBATCH --gres=gpu:1                 # any GPU type; CLIP ViT-B/32 is small
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --nodes=1
+#SBATCH --time=00:30:00
+#SBATCH --mail-type=END,FAIL         # mails the person who submits (or: sbatch --mail-user=<address> ...)
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+
+mkdir -p $HOME/tmp
+export TMPDIR=$HOME/tmp TMP=$HOME/tmp TEMP=$HOME/tmp TMP_DIR=$HOME/tmp
+export HF_HOME=$HOME/hf_cache        # CLIP was downloaded by env.job
+export HF_HUB_OFFLINE=1              # never download during a job
+
+echo "== $(hostname)  job $SLURM_JOB_ID  partition $SLURM_JOB_PARTITION"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+
+models=("$@")                        # the models named on the command line ...
+if [ ${#models[@]} -eq 0 ]; then
+  models=(sd15 zimage)               # ... or both
+fi
+for model in "${models[@]}"; do
+  $HOME/envs/cfg/bin/python score.py --model "$model"
+done
+bash jobs/push_results.sh            # share the scores with the group on the GitHub `results` branch
