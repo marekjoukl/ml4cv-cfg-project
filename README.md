@@ -92,4 +92,5 @@ Run them on a laptop, not on the cluster's login node. They need no GPU and no m
 the tests replace the real pipeline and the CLIP model with fakes. They cover the file names,
 the seeds and scales passed to the pipeline, resuming, the settings check and every number that
 `score.py` writes. One extra test runs the real CLIP model; it is skipped unless the model is
-already in the local Hugging Face cache.
+already in the local Hugging Face cache. The tests of `jobs/push_results.sh` use a local folder
+in place of GitHub (they need `git` and `rsync`).

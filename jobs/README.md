@@ -22,6 +22,7 @@ GPU options and whether it is safe to rerun.
   added by a repo admin under Settings > Deploy keys with write access, and an entry in
   `~/.ssh/config`). Test: `git ls-remote git@github-cfg:marekjoukl/ml4cv-cfg-project.git` must
   list the branches. Write access is first proven by the smoke test (step 4).
+  A folder `~/tmp/cfg-results` from before 2026-12-14 is no longer used; delete it.
 
 ## Rules for a valid run
 
@@ -134,10 +135,12 @@ Later, `git -C results pull` updates the copy.
    ends with `push_results: pushed`. `score.py` is also the check that a run is complete and
    valid: it stops if an image is missing, was made with other settings, or does not belong to
    the run.
-8. **Check that GitHub has everything.** These two commands must print the same commit id:
+8. **Check that GitHub has everything.** The log of the last job must end with
+   `push_results: pushed`. Then, on a laptop (see "Looking at the images"):
 
-       git -C ~/tmp/cfg-results rev-parse HEAD
-       git ls-remote https://github.com/marekjoukl/ml4cv-cfg-project.git refs/heads/results
+       git -C results pull
+       ls results/sd15/images/*.png | wc -l      # 360, and the same for zimage
+       ls results/*/scores.csv results/versions.txt
 
    Keep `results/` and the environment on the cluster until the report is handed in.
 
@@ -148,6 +151,7 @@ Later, `git -C results pull` updates the copy.
 | `... image(s) in results/<model> were made with other settings than this run (or have no stored settings)` | The folder holds images from another run: old tests, other prompts, steps or resolution. Nothing was generated. | Move the folder away (step 3) and submit again. If the settings were changed on purpose, see rule 2. |
 | `... is not a complete run with the current settings: N of 360 images are missing, M were made with other settings, K other PNG files do not belong to the run` | `score.py` found an unfinished or mixed folder. Nothing was scored. | Missing images or `.tmp.png` files: submit the generation job again; it continues. Other extra files: move them out of the folder. Then score again. |
 | `Sanity check failed: the images do not match their own prompt better than the other prompts` | The CLIP scores cannot be trusted. | Do not use the scores. Tell the group; look at the images and at `scores.csv`. |
-| `push_results: push failed 3 times; results are still in results/` | GitHub was reached, but the push was refused. The job ends as FAILED. The results are safe on the cluster. | Check the deploy key (it needs write access), then run `bash jobs/push_results.sh`. |
-| `push_results: nothing new` in a job log | The push did **not** work: GitHub could not be reached, or the first push to a new branch was refused. The job still ends as COMPLETED. (After a job there is always something new, so this message is only correct when you run the script by hand a second time.) The results are safe on the cluster. | Do step 8. If the ids differ or the branch is missing: `rm -rf ~/tmp/cfg-results`, then `bash jobs/push_results.sh`. |
+| `push_results: push failed 3 times; results are still in results/` | GitHub could not be reached, or it refused the push (for example a deploy key without write access). The job ends as FAILED. The results are safe on the cluster. | Fix the cause, then run `bash jobs/push_results.sh`. A job that waits for this one (`--dependency=afterok`) does not start: submit it again. |
+| `push_results: nothing new` | GitHub already has exactly these results: another job pushed them a moment earlier, or the script ran twice. | Nothing. |
+| `error: failed to push some refs`, and later `push_results: pushed` or `nothing new` | Two jobs pushed at the same time. The script tried again, and it worked. | Nothing. |
 | `these prompt ids are used more than once` | Two rows of `prompts.csv` have the same id. | Give every prompt its own id. |
