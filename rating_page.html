@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate the pictures</title>
+<style>
+/* The page is a viewing booth: everything around the picture is neutral grey, so that no colour
+   on the screen changes how the picture's colours and contrast look. The controls sit on a darker
+   grey strip, below the picture. The page loads nothing from the internet. */
+:root {
+  --surround: #777777;      /* mid grey around the picture */
+  --strip: #262626;         /* the control strip */
+  --text: #f2f2f2;
+  --quiet: #b5b5b5;
+  --line: #8a8a8a;
+  --ui: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --quote: Georgia, "Times New Roman", serif;   /* only for the prompt: it is quoted text */
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--surround); color: var(--text); font: 16px/1.45 var(--ui);
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.stage { display: flex; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
+.stage img { height: 100%; aspect-ratio: 1 / 1; max-width: 100%; object-fit: contain; display: block; }
+.stage p { max-width: 34em; margin: 0; padding: 20px 24px; border-radius: 8px; background: var(--strip); font-size: 20px; }
+
+.strip { background: var(--strip); }
+.progress { height: 4px; background: #454545; }
+.progress div { height: 100%; width: 0; background: #d9d9d9; }
+.controls {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: start;
+  padding: 16px 24px 18px; min-height: 176px;
+}
+.ask { margin: 0; font-size: 18px; font-weight: 600; }
+.ask small { display: block; font-size: 15px; font-weight: 400; color: var(--quiet); }
+.prompt { margin: 0 0 4px; font: italic 24px/1.25 var(--quote); }
+.count { margin: 0; font-size: 18px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.note { margin: 12px 0 0; font-size: 14px; color: var(--quiet); text-align: right; }
+
+button {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px;
+  background: none; color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; cursor: pointer;
+}
+button kbd {
+  display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px;
+  border-radius: 5px; background: #454545; font: 600 17px var(--ui);
+}
+button:hover { border-color: var(--text); }
+button.chosen, button:active { background: var(--text); color: #1c1c1c; }
+button.chosen kbd, button:active kbd { background: #1c1c1c; color: var(--text); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 700px) {
+  .controls { grid-template-columns: minmax(0, 1fr); }
+  .count, .note { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<main class="stage">
+  <img id="picture" alt="The picture to rate" hidden>
+  <p id="message" hidden></p>
+</main>
+
+<section class="strip" aria-label="Rating">
+  <div class="progress"><div id="bar"></div></div>
+  <div class="controls">
+    <div aria-live="polite">
+      <div id="ask-quality">
+        <p class="ask">How good does this picture look?
+          <small>Judge the picture itself: shapes, colours, sharpness. It does not matter what it shows.</small></p>
+        <div class="keys">
+          <button data-quality="1" title="The picture is destroyed: heavy distortion, burned colours or noise"><kbd>1</kbd>broken</button>
+          <button data-quality="2" title="Clear defects that you see at once"><kbd>2</kbd>poor</button>
+          <button data-quality="3" title="A normal picture with small defects"><kbd>3</kbd>acceptable</button>
+          <button data-quality="4" title="Defects only when you look closely"><kbd>4</kbd>good</button>
+          <button data-quality="5" title="No visible defects; natural colours and contrast"><kbd>5</kbd>clean</button>
+        </div>
+      </div>
+      <div id="ask-correct" hidden>
+        <p class="prompt" id="prompt"></p>
+        <p class="ask" id="question"></p>
+        <div class="keys">
+          <button data-correct="yes"><kbd>Y</kbd>yes</button>
+          <button data-correct="no"><kbd>N</kbd>no</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="count" id="count"></p>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+// The page shows one picture and asks one question at a time. It knows only what rate.py sends
+// in "state": how many pictures are done, the place of the current picture in this rater's order,
+// and, for a complex prompt, the prompt and its yes/no question. It never gets the guidance scale.
+const $ = id => document.getElementById(id);
+let state = null;       // the last state from rate.py
+let quality = null;     // the quality just chosen, while the yes/no question is open
+let busy = true;        // true while a picture or an answer is on its way: keys do nothing
+
+async function call(path, body) {
+  const options = body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)};
+  return (await fetch(path, options)).json();
+}
+
+function show(newState) {
+  state = newState;
+  quality = null;
+  $("bar").style.width = (100 * state.done / state.total) + "%";
+  $("count").textContent = state.done + " of " + state.total + " rated";
+  if (state.index === null) {                       // everything is rated
+    $("picture").hidden = true;
+    $("message").hidden = false;
+    $("message").textContent = "All " + state.total + " pictures are rated. Your ratings are in ratings/" + state.rater +
+      ".csv. Stop the program with Ctrl+C, then commit that file.";
+    $("ask-quality").hidden = $("ask-correct").hidden = true;
+    $("note").textContent = "Backspace goes back one picture.";
+    busy = false;
+    return;
+  }
+  $("message").hidden = true;
+  $("picture").hidden = true;                       // never show the old picture under a new question
+  $("picture").onload = () => { $("picture").hidden = false; busy = false; };
+  $("picture").onerror = stopped;
+  $("picture").src = "/image/" + state.index;
+  ask();
+}
+
+function ask() {                                    // which of the two questions is open
+  const second = quality !== null;
+  $("ask-quality").hidden = second;
+  $("ask-correct").hidden = !second;
+  for (const button of document.querySelectorAll("button")) button.classList.remove("chosen");
+  if (second) {
+    $("prompt").textContent = "“" + state.prompt + "”";
+    $("question").textContent = state.question;
+    $("note").textContent = "You gave quality " + quality + ". Backspace changes it.";
+  } else {
+    $("note").textContent = state.done > 0 ? "Backspace goes back one picture." : "";
+  }
+}
+
+async function send(correct) {
+  busy = true;
+  try {
+    const answer = await call("/rate", {index: state.index, quality: quality, correct: correct});
+    if (answer.error) $("note").textContent = "Not saved: " + answer.error;
+    else show(answer);
+  } catch (error) {
+    stopped();
+  }
+}
+
+function chooseQuality(value) {
+  if (busy || state.index === null || quality !== null) return;
+  quality = value;
+  document.querySelector('[data-quality="' + value + '"]').classList.add("chosen");
+  if (state.needs_correct) ask();                   // a complex prompt: now the yes/no question
+  else send("");
+}
+
+function chooseCorrect(value) {
+  if (busy || quality === null) return;
+  document.querySelector('[data-correct="' + value + '"]').classList.add("chosen");
+  send(value);
+}
+
+async function back() {
+  if (busy) return;
+  if (quality !== null) { quality = null; ask(); return; }      // from the yes/no question to the quality
+  if (state.done === 0) return;
+  busy = true;
+  try { show(await call("/undo", {})); } catch (error) { stopped(); }
+}
+
+function stopped() {
+  $("picture").hidden = true;
+  $("message").hidden = false;
+  $("message").textContent = "The rating program is not running. Your ratings are saved. Start it again with: " +
+    "python rate.py --name " + (state ? state.rater : "<your name>") + " and reload this page.";
+}
+
+document.addEventListener("keydown", event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;   // repeat: a key that is held down
+  const key = event.key.toLowerCase();
+  if (key === "backspace" || key === "arrowleft") { event.preventDefault(); back(); }
+  else if ("12345".includes(key) && key.length === 1) chooseQuality(Number(key));
+  else if (key === "y") chooseCorrect("yes");
+  else if (key === "n") chooseCorrect("no");
+});
+for (const button of document.querySelectorAll("[data-quality]")) button.onclick = () => chooseQuality(Number(button.dataset.quality));
+for (const button of document.querySelectorAll("[data-correct]")) button.onclick = () => chooseCorrect(button.dataset.correct);
+
+call("/state").then(show, stopped);
+</script>
+</body>
+</html>

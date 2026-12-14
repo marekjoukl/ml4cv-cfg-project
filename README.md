@@ -40,7 +40,7 @@ Per model: 10 prompts × 9 scales × 4 seeds = 360 images.
 | Prompts | done, frozen | |
 | Generate images | **next step**: the full runs, from one cluster account | Rafael |
 | Scoring (`score.py`, `jobs/score.job`) | written and tested; runs after the full runs | Rafael |
-| Manual checks (correctness, quality rating) | to do: rating page, then the rating | all |
+| Manual checks (correctness, quality rating) | rating tool written and tested (`rate.py`); the rating comes after the scoring | all |
 | Analysis + plots | to do | |
 | Report | to do | all |
 
@@ -70,6 +70,34 @@ must match its own prompt better than the other prompts.
 Each generation and scoring job ends by pushing `results/` to the `results` branch on GitHub;
 see `jobs/push_results.sh`.
 
+## Rating the images by eye
+
+After the images are scored, each of us rates every image of both models once (720 images,
+about one hour). You can stop at any time and continue later. You need only Python 3, no
+packages.
+
+    git clone -b results --single-branch https://github.com/marekjoukl/ml4cv-cfg-project.git results   # once, in the repo root
+    git -C results pull                 # later: get the newest results
+    python rate.py --name <your name>   # one short word; always use the same one
+
+A page opens in the browser. For every picture, press `1` to `5` for the quality. For a complex
+prompt the page then shows the prompt and a yes/no question: press `Y` or `N`. `Backspace` goes
+back one picture. Every rating is saved at once in `ratings/<name>.csv`. Commit that file when
+you are done.
+
+- **Blind:** the page shows one picture at a time, in a random order that mixes both models,
+  all scales and all seeds. It never shows the scale, the seed, the model or the file name. For
+  a simple prompt it does not show the prompt either. Each rater gets a different order.
+- **Same conditions:** all pictures have the same size on the screen, on a neutral grey
+  background. Rate alone, and do not discuss single pictures before all three of us are done.
+- **Quality** is about the picture itself, not about what it shows: 1 = broken (the picture is
+  destroyed: heavy distortion, burned colours or noise), 2 = poor (clear defects that you see at
+  once), 3 = acceptable (a normal picture with small defects), 4 = good (defects only when you
+  look closely), 5 = clean (no visible defects; natural colours and contrast).
+- **Correct** (complex prompts only) is a strict yes or no to one question for each kind of
+  prompt, for example "Is the number of objects exactly the number in the prompt?". The five
+  questions are in `QUESTIONS` in `rate.py`.
+
 ## Files
 
 | File | What it is |
@@ -77,8 +105,10 @@ see `jobs/push_results.sh`.
 | `prompts.csv` | The 10 prompts, with the rule for simple and complex |
 | `generate.py` | Generates the images of one model |
 | `score.py` | Scores a complete run: alignment, diversity, colour |
+| `rate.py`, `rating_page.html` | The blind rating tool: a small local web page |
+| `ratings/` | One file of ratings per rater (made by `rate.py`) |
 | `jobs/` | Cluster jobs, and the procedure for the full run in `jobs/README.md` |
-| `tests/` | Tests for `generate.py` and `score.py` |
+| `tests/` | Tests for `generate.py`, `score.py`, `rate.py` and `jobs/push_results.sh` |
 | `presentation/` | Slides from the project sharing round (3 Dec). They show an earlier plan: the scale lists are out of date, and `index.html` also has the old prompts. |
 | `results/` | Not on `main`. The cluster jobs push it to the `results` branch. |
 
@@ -93,4 +123,5 @@ the tests replace the real pipeline and the CLIP model with fakes. They cover th
 the seeds and scales passed to the pipeline, resuming, the settings check and every number that
 `score.py` writes. One extra test runs the real CLIP model; it is skipped unless the model is
 already in the local Hugging Face cache. The tests of `jobs/push_results.sh` use a local folder
-in place of GitHub (they need `git` and `rsync`).
+in place of GitHub (they need `git` and `rsync`). The tests of `rate.py` start its local web
+server and talk to it as the rating page does.

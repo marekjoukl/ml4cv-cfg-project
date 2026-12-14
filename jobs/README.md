@@ -144,6 +144,9 @@ Later, `git -C results pull` updates the copy.
 
    Keep `results/` and the environment on the cluster until the report is handed in.
 
+After step 8 the work continues on the laptops: every group member rates the images (see
+"Rating the images by eye" in the main README).
+
 ## Messages and what to do
 
 | Message | Meaning | What to do |
