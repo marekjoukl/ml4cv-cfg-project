@@ -1,16 +1,18 @@
 """Generate the image grid for one model: prompts x guidance scales x seeds.
 
-    python generate.py --model zimage            # full run, settings from MODELS below
+    python generate.py --model zimage            # full run, settings from MODELS, SCALES and SEEDS below
     python generate.py --model sd15 --prompt-ids s1 c1 --seeds 0 --scales 1 7.5   # quick test
 
 Outputs go to results/<model>/:
-    images/<prompt_id>_seed<seed>_w<w>.png   one image per combination
+    images/<prompt_id>_seed<seed>_w<w>.png   one image per combination, with its settings stored inside
     grids/<prompt_id>.png                    rows = seeds, columns = scales (for looking, not scoring)
-    generation.csv                           one row per image: settings, time, peak GPU memory
-    run_config.json                          everything needed to describe the run in the report
+    generation.csv                           log: one row per generated image (settings, time, peak GPU memory)
+    run_config.json                          everything needed to describe the last run in the report
 
 Images that already exist are skipped, so a job that was cut off or bumped from the queue can be
-resubmitted and continues where it stopped.
+resubmitted and continues where it stopped. An existing image is only reused if the settings stored
+inside it are the settings of the current run. If they differ (other prompt text, steps, resolution
+or model), the run stops before it generates anything, so one folder never mixes two experiments.
 
 Guidance convention (README): pred = pred_uncond + w * (pred_cond - pred_uncond); w = 1 is no
 guidance. SD 1.5 takes w directly. Z-Image computes cond + g * (cond - uncond), i.e. g = w - 1.
@@ -28,11 +30,11 @@ import diffusers
 import torch
 import transformers
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 
 MODELS = {
     "sd15": {
         "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-        "scales": [1, 2, 4, 7.5, 10, 15, 20],
         "size": 512,
         "steps": 30,
         "dtype": torch.float16,
@@ -40,13 +42,15 @@ MODELS = {
     },
     "zimage": {
         "repo": "Tongyi-MAI/Z-Image",
-        "scales": [1, 2, 3, 4, 5, 7, 10],
         "size": 1024,
         "steps": 30,
         "dtype": torch.bfloat16,
         "sampler": "flow-matching Euler (pipeline default)",
     },
 }
+# Standard CFG weights w. Both models use the same list, so they can be compared at every scale:
+# w = 1 is no guidance, 7.5 is the usual SD 1.5 setting, 15 and 20 are far beyond normal use.
+SCALES = [1, 2, 3, 4, 5, 7.5, 10, 15, 20]
 SEEDS = [0, 1, 2, 3]
 
 CSV_FIELDS = [
@@ -56,15 +60,73 @@ CSV_FIELDS = [
 
 
 def read_prompts(path):
-    """prompts.csv, skipping '#' comment lines."""
+    """prompts.csv, skipping '#' comment lines. Every id must be unique: it names the image files."""
     with open(path, newline="") as f:
         rows = csv.DictReader(line for line in f if not line.lstrip().startswith("#"))
-        return [r for r in rows if r["prompt"].strip()]
+        prompts = [r for r in rows if r["prompt"].strip()]
+    ids = [r["id"] for r in prompts]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        raise SystemExit(f"{path}: these prompt ids are used more than once: {twice}")
+    return prompts
 
 
 def pipeline_scale(model, w):
     """Convert the standard CFG weight w to the value the pipeline expects."""
     return w - 1.0 if model == "zimage" else float(w)
+
+
+def image_name(prompt_id, seed, w):
+    """File name of one image, for example c2_seed0_w7.5.png ('g' writes 2.0 as 2)."""
+    return f"{prompt_id}_seed{seed}_w{w:g}.png"
+
+
+def image_settings(model, repo, prompt, seed, w, steps, size):
+    """Everything that decides what one image looks like, as one line of text (JSON).
+
+    save_image stores this text inside the PNG file.
+    """
+    return json.dumps({"model": model, "repo": repo, "prompt": prompt, "seed": seed, "w": w,
+                       "pipeline_guidance_scale": pipeline_scale(model, w), "steps": steps, "size": size},
+                      sort_keys=True)
+
+
+def save_image(image, path, settings):
+    """Write one PNG file, with the settings text stored inside the file.
+
+    The file is written under a temporary name and then renamed. If the job is killed while
+    writing, no half-written file is left under the final name (a resumed run would skip it).
+    """
+    info = PngInfo()
+    info.add_text("settings", settings)
+    tmp = path.with_suffix(".tmp.png")
+    image.save(tmp, pnginfo=info)
+    tmp.replace(path)
+
+
+def stored_settings(path):
+    """The settings text that save_image stored in a PNG file; None if the file has none."""
+    try:
+        with Image.open(path) as image:
+            return image.info.get("settings")
+    except OSError:                             # damaged file, for example a copy that was cut off
+        return None
+
+
+def check_existing(settings):
+    """Stop the run if an image that already exists was made with other settings.
+
+    settings maps every image file of this run to its settings text. A resumed run skips the
+    images that exist. Without this check, a folder that still holds images from an earlier run
+    (other prompts, steps, resolution or model) would be mixed into the new results unnoticed.
+    """
+    wrong = [path for path, text in settings.items() if path.exists() and stored_settings(path) != text]
+    if wrong:
+        folder = wrong[0].parent.parent
+        raise SystemExit(
+            f"{len(wrong)} image(s) in {folder} were made with other settings than this run "
+            f"(or have no stored settings), for example {wrong[0].name}.\n"
+            f"Move or delete {folder}, or write to another folder with --out.")
 
 
 def load_pipeline(model, repo, device, offload):
@@ -101,7 +163,10 @@ def generate(pipe, model, prompt, w, seed, steps, size):
         "generator": torch.Generator("cpu").manual_seed(seed),
     }
     if model == "zimage":
+        # Plain CFG: do not rescale the guided prediction, and never switch guidance off during
+        # the steps. Both are the pipeline's defaults; they are written out to make that visible.
         kwargs["cfg_normalization"] = False
+        kwargs["cfg_truncation"] = 1.0
     return pipe(**kwargs).images[0]
 
 
@@ -119,7 +184,7 @@ def main():
     p.add_argument("--model", choices=MODELS, required=True)
     p.add_argument("--prompts", default="prompts.csv")
     p.add_argument("--prompt-ids", nargs="+", help="only these prompt ids (default: all)")
-    p.add_argument("--scales", type=float, nargs="+", help="override the model's scales (standard w)")
+    p.add_argument("--scales", type=float, nargs="+", help="override the default scales (standard w)")
     p.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     p.add_argument("--steps", type=int, help="override the model's number of steps")
     p.add_argument("--size", type=int, help="override the model's resolution")
@@ -131,7 +196,7 @@ def main():
     args = p.parse_args()
 
     cfg = MODELS[args.model]
-    scales = args.scales or cfg["scales"]
+    scales = [float(w) for w in args.scales or SCALES]      # 1 and 1.0 must give the same settings text
     if min(scales) < 1:
         raise SystemExit("scales are standard CFG weights w and must be >= 1")
     steps = args.steps or cfg["steps"]
@@ -147,6 +212,13 @@ def main():
         if unknown:
             raise SystemExit(f"unknown prompt ids: {sorted(unknown)}")
         prompts = [r for r in prompts if r["id"] in args.prompt_ids]
+
+    # the settings text of every image of this run; checked before the model is loaded,
+    # so a folder with old images stops the job within seconds
+    settings = {out / "images" / image_name(row["id"], seed, w):
+                image_settings(args.model, repo, row["prompt"], seed, w, steps, size)
+                for row in prompts for seed in args.seeds for w in scales}
+    check_existing(settings)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     gpu = torch.cuda.get_device_name(0) if device == "cuda" else platform.processor() or "cpu"
@@ -176,7 +248,7 @@ def main():
 
     csv_path = out / "generation.csv"
     new_csv = not csv_path.exists()
-    total = len(prompts) * len(args.seeds) * len(scales)
+    total = len(settings)
     n = 0
     with open(csv_path, "a", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
@@ -188,10 +260,10 @@ def main():
             for seed in args.seeds:
                 for w in scales:
                     n += 1
-                    name = f"{row['id']}_seed{seed}_w{w:g}.png"
+                    name = image_name(row["id"], seed, w)
                     path = out / "images" / name
                     paths.append(path)
-                    if path.exists():
+                    if path.exists():           # made with the same settings (check_existing)
                         print(f"[{n}/{total}] skip {name}", flush=True)
                         continue
 
@@ -205,11 +277,7 @@ def main():
                     secs = time.perf_counter() - t
                     peak = torch.cuda.max_memory_allocated() / 1024**3 if device == "cuda" else 0.0
 
-                    # write under a temporary name, then rename: if the job is killed mid-write,
-                    # no half-written file is left under the final name (which resume would skip)
-                    tmp = path.with_suffix(".tmp.png")
-                    image.save(tmp)
-                    tmp.replace(path)
+                    save_image(image, path, settings[path])
                     writer.writerow({
                         "model": args.model, "prompt_id": row["id"], "category": row["category"],
                         "challenge": row["challenge"], "prompt": row["prompt"], "seed": seed, "w": w,

@@ -5,8 +5,10 @@
 #               Extra arguments go to generate.py (see python generate.py --help).
 # INPUTS:       prompts.csv; model in $HOME/hf_cache
 # OUTPUTS:      results/zimage/: images/, grids/, generation.csv, run_config.json; log logs/cfg_zimage_<jobid>.out
-# RUNTIME:      ~3 h on A100 40GB (estimate from a test run on an RTX 6000 Ada)
+# RUNTIME:      ~4 h on A100 40GB for the full run of 360 images (estimate from a test run on an RTX 6000 Ada)
 # RERUN:        safe; finished images are skipped, so resubmitting continues an interrupted run.
+#               The job stops at once if results/zimage/ holds images made with other settings
+#               (other prompts, steps, resolution): move or delete the folder first.
 #               To regenerate from scratch, delete results/zimage/ first.
 # REQUIRES:     env.job has completed ("ENV OK" in logs/cfg_env.out)
 # SIDE EFFECTS: writes only under results/zimage/ and ~/tmp; no model downloads (HF_HUB_OFFLINE=1);
@@ -23,7 +25,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G                    # Z-Image loads ~28 GB of weights into RAM before the GPU
 #SBATCH --nodes=1
-#SBATCH --time=05:00:00
+#SBATCH --time=08:00:00              # ~4 h expected; acltr allows students up to 3 days
 #SBATCH --requeue                    # if bumped (scavenge), back into the queue; generate.py resumes
 #SBATCH --open-mode=append           # keep the log of earlier attempts
 #SBATCH --mail-type=END,FAIL         # the whole group hears when a job ends or fails

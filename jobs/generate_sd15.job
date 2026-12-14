@@ -5,8 +5,10 @@
 #               Extra arguments go to generate.py (see python generate.py --help).
 # INPUTS:       prompts.csv; model in $HOME/hf_cache
 # OUTPUTS:      results/sd15/: images/, grids/, generation.csv, run_config.json; log logs/cfg_sd15_<jobid>.out
-# RUNTIME:      ~15 min on A100 40GB (estimate)
+# RUNTIME:      ~20 min on A100 40GB (estimate) for the full run of 360 images
 # RERUN:        safe; finished images are skipped, so resubmitting continues an interrupted run.
+#               The job stops at once if results/sd15/ holds images made with other settings
+#               (other prompts, steps, resolution): move or delete the folder first.
 #               To regenerate from scratch, delete results/sd15/ first.
 # REQUIRES:     env.job has completed ("ENV OK" in logs/cfg_env.out)
 # SIDE EFFECTS: writes only under results/sd15/ and ~/tmp; no model downloads (HF_HUB_OFFLINE=1);
