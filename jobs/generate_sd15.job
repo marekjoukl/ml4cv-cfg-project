@@ -26,6 +26,8 @@
 #SBATCH --time=01:00:00
 #SBATCH --requeue                    # if bumped (scavenge), back into the queue; generate.py resumes
 #SBATCH --open-mode=append           # keep the log of earlier attempts
+#SBATCH --mail-type=END,FAIL         # the whole group hears when a job ends or fails
+#SBATCH --mail-user=rafro@itu.dk,jouk@itu.dk,fant@itu.dk
 
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
