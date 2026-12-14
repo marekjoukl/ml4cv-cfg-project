@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFG project proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=STIX+Two+Text:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   plain, seminar-room: a proposal that ends in questions for the room
+   IDEA    a cyanotype print: Prussian blue ink on white paper, the image "develops" as guidance rises
+   PICTURE the title itself is guided: drag w and it goes from noise, to sharp, to over-burned
+   COLOUR+TYPE Prussian #143A6E, paper #F6F7F5, wash #DFE7F0, magenta #C92A5E only for over-guidance;
+           Schibsted Grotesk for words, STIX Two italic for every symbol of the maths
+   LAYOUT  16:9 frames sized by container units, left-aligned, one claim per slide as its headline */
+:root{color-scheme:light dark;
+  --paper:light-dark(#F6F7F5,#0C1D35);--ink:light-dark(#13294B,#E8EEF6);
+  --mid:light-dark(#4A74A3,#8FB0D6);--wash:light-dark(#DFE7F0,#16304F);
+  --rule:light-dark(#BFCDDD,#2B4669);--hot:light-dark(#C92A5E,#FF7BA5);
+  --prussian:#143A6E;--sans:"Schibsted Grotesk",system-ui,sans-serif;--math:"STIX Two Text","Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);overflow:hidden}
+.m{font-family:var(--math);font-style:italic;font-weight:400}
+.deck{display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;place-items:center;position:relative}
+.frame{--s:1cqw;container-type:size;width:min(100vw,177.78svh);height:min(100svh,56.25vw);position:relative}
+.in{position:absolute;inset:0;padding:calc(var(--s)*5.2) calc(var(--s)*6.4) calc(var(--s)*6);display:flex;flex-direction:column;gap:calc(var(--s)*2.4)}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:max(26px,calc(var(--s)*4));max-width:24ch}
+p,li,td,th{font-size:max(15px,calc(var(--s)*1.6))}
+p{margin:0;max-width:52ch}
+.small{font-size:max(13px,calc(var(--s)*1.18));color:var(--mid)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--s)*4);flex:1;align-items:start}
+.cols.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--s)*1.3)}
+ul.plain li{padding-left:calc(var(--s)*2);position:relative;max-width:48ch}
+ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:calc(var(--s)*.8);height:2px;background:var(--mid)}
+svg text{font-family:var(--sans);fill:var(--ink)}
+
+/* title slide */
+.hero{background:var(--prussian);color:#F6F7F5}
+.hero .art{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(60% 80% at 78% 30%,#3F78B8 0,transparent 70%),radial-gradient(50% 60% at 15% 90%,#2A5C99 0,transparent 70%),var(--prussian)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.hero .in{justify-content:space-between}
+.hero h1{font-size:calc(var(--s)*8.6);font-weight:800;letter-spacing:-.045em;line-height:.92;color:#F6F7F5}
+.hero .sub{font-size:max(16px,calc(var(--s)*2));max-width:36ch;color:#DCE6F2;margin-top:calc(var(--s)*2)}
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--s)*.6) calc(var(--s)*2.4);align-items:center;max-width:calc(var(--s)*62)}
+.dial output{font-size:max(26px,calc(var(--s)*3.6));grid-row:span 2;min-width:4.6ch;color:#F6F7F5}
+.dial .cap{font-size:max(14px,calc(var(--s)*1.35));color:#DCE6F2;min-height:2.8em}
+.meta{position:absolute;right:calc(var(--s)*6.4);bottom:calc(var(--s)*6);text-align:right;font-size:max(13px,calc(var(--s)*1.25));color:#BFD0E4;line-height:1.45}
+input[type=range]{width:100%;height:44px;background:none;accent-color:var(--mid);cursor:pointer}
+.hero input[type=range]{accent-color:#F6F7F5}
+
+/* explainer */
+.formula{font-family:var(--math);font-size:max(24px,calc(var(--s)*3.3));letter-spacing:.01em;margin:calc(var(--s)*.4) 0}
+.formula i{font-style:italic}
+.fig{position:relative}
+.fig svg{width:100%;height:auto;display:block}
+
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:calc(var(--s)*.85) calc(var(--s)*1.4) calc(var(--s)*.85) 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-weight:700;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:500;color:var(--mid)}
+.num{white-space:nowrap}
+
+.prompts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:calc(var(--s)*4)}
+.prompts h3,.measure h3{margin:0 0 calc(var(--s)*1.2);font-size:max(17px,calc(var(--s)*1.9));font-weight:700}
+.prompts ol{margin:0;padding:0;list-style:none;display:grid;gap:calc(var(--s)*.9)}
+.prompts li{font-size:max(15px,calc(var(--s)*1.5))}
+.prompts .why{display:block;color:var(--mid);font-size:max(13px,calc(var(--s)*1.15))}
+.q{font-family:var(--math);font-style:italic}
+
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--s)*3);flex:1}
+.measure>div{border-top:3px solid var(--ink);padding-top:calc(var(--s)*1.4)}
+.measure>div.open{border-top-style:dashed;border-top-color:var(--hot)}
+.measure p+p{margin-top:calc(var(--s)*1)}
+.measure p.small{font-size:max(15px,calc(var(--s)*1.45))}
+
+.curves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--s)*2.4)}
+.curves figure{margin:0}
+.curves figcaption{font-weight:700;font-size:max(15px,calc(var(--s)*1.6))}
+
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:0;counter-reset:st;max-width:calc(var(--s)*70)}
+ol.steps li{counter-increment:st;display:grid;grid-template-columns:calc(var(--s)*4) minmax(0,1fr) auto;gap:calc(var(--s)*1.6);padding:calc(var(--s)*1.1) 0;border-bottom:1px solid var(--rule);align-items:baseline}
+ol.steps li::before{content:counter(st);font-weight:800;color:var(--mid)}
+ol.steps .st{font-size:max(13px,calc(var(--s)*1.25));color:var(--mid);white-space:nowrap}
+ol.steps li.done .st{color:var(--ink);font-weight:500}
+
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--s)*2.2) calc(var(--s)*4)}
+.asks p{max-width:40ch}
+.asks b{display:block;font-size:max(17px,calc(var(--s)*1.85));margin-bottom:calc(var(--s)*.5)}
+
+nav{position:fixed;right:12px;bottom:10px;display:flex;align-items:center;gap:2px;z-index:5;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);border-radius:22px;padding:0 4px;font-size:13px}
+nav button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+nav button:hover{background:var(--wash)}
+nav span{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums;color:var(--mid)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+
+@media (max-aspect-ratio:1/1),(max-width:600px){
+  body{overflow:auto}
+  .deck{display:block;height:auto;overflow:visible}
+  .slide{height:auto;min-height:100svh;display:block}
+  .frame{--s:2.2cqw;container-type:inline-size;width:100%;height:auto;min-height:100svh}
+  .in{position:relative;padding:44px 20px 64px}
+  .cols,.prompts,.measure,.curves,.asks{grid-template-columns:minmax(0,1fr)}
+  .meta{position:static;text-align:left;padding:0 20px 40px}
+  .hero h1{font-size:12.4cqw}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-label="Slides">
+
+<!-- 1 -->
+<section class="slide hero" aria-label="Title">
+ <div class="frame">
+  <div class="art" id="art"><canvas id="noise" width="320" height="180" aria-hidden="true"></canvas></div>
+  <div class="in">
+   <div>
+    <h1 id="ttl">Classifier&#8209;free<br>guidance</h1>
+    <p class="sub">What the guidance scale does to the images a text-to-image diffusion model makes, and where more of it stops helping.</p>
+   </div>
+   <div class="dial">
+    <output id="wout" class="m" for="wdial">w = 7.5</output>
+    <label class="small" for="wdial" style="color:#BFD0E4">Guidance scale, drag to change</label>
+    <input id="wdial" type="range" min="1" max="20" step="0.5" value="7.5" style="grid-column:2">
+    <span></span><span class="cap" id="wcap"></span>
+   </div>
+  </div>
+  <p class="meta">Machine Learning for Computer Vision, topic 4<br>Project proposal, IT University of Copenhagen<br>Group names</p>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" aria-label="How guidance works">
+ <div class="frame"><div class="in">
+  <h2>One number decides how hard the model follows the prompt</h2>
+  <div class="cols">
+   <div style="display:grid;gap:calc(var(--s)*1.6)">
+    <p>At every denoising step the model predicts the noise twice: once with the prompt, once without. The final prediction starts from the unconditional one and steps <span class="m">w</span> times along the difference.</p>
+    <div class="formula" aria-label="epsilon tilde equals epsilon unconditional plus w times epsilon conditional minus epsilon unconditional"><i>ε̃</i> = <i>ε</i><sub>∅</sub> + <i>w</i> (<i>ε</i><sub>c</sub> − <i>ε</i><sub>∅</sub>)</div>
+    <ul class="plain">
+     <li><span class="m">w</span> = 1 is the plain conditional model, no guidance at all.</li>
+     <li><span class="m">w</span> &gt; 1 extrapolates past it, away from “any image” and towards “this prompt”.</li>
+     <li>Stable Diffusion 1.5 ships with <span class="m">w</span> = 7.5. Whether that suits other models is part of what we test.</li>
+    </ul>
+   </div>
+   <div class="fig">
+    <svg id="vec" viewBox="0 0 600 360" role="img" aria-label="The guided prediction moves along the line from the unconditional to the conditional prediction, past it as w grows"></svg>
+    <label class="small" for="wvec" style="display:block;margin-top:4px">Move <span class="m">w</span> along the line</label>
+    <input id="wvec" type="range" min="1" max="10" step="0.5" value="4">
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" aria-label="Research question">
+ <div class="frame"><div class="in" style="justify-content:center">
+  <h2 style="max-width:22ch;font-size:max(28px,calc(var(--s)*4.8))">As <span class="m" style="font-weight:400">w</span> goes up, what do we gain, what do we lose, and where is the turning point?</h2>
+  <ul class="plain" style="margin-top:calc(var(--s)*2)">
+   <li>How do prompt alignment, diversity across seeds and visual quality change with <span class="m">w</span>?</li>
+   <li>Is there a sweet spot, and is it the same for an older U-Net model and a recent transformer model?</li>
+   <li>Do hard prompts (counting, spatial relations, written text) gain more from guidance than simple ones, or does guidance not fix them at all?</li>
+  </ul>
+ </div></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" aria-label="Models">
+ <div class="frame"><div class="in">
+  <h2>Two pre-trained models, one from each generation</h2>
+  <table>
+   <thead><tr><th></th><th>Stable Diffusion 1.5</th><th>Z-Image (base)</th></tr></thead>
+   <tbody>
+    <tr><th>Architecture</th><td>U-Net, latent diffusion</td><td>Diffusion transformer, flow matching</td></tr>
+    <tr><th>Resolution</th><td class="num">512 × 512</td><td class="num">1024 × 1024</td></tr>
+    <tr><th>Sampler</th><td>DDIM, 30 steps</td><td>Flow-matching Euler, 30 steps</td></tr>
+    <tr><th>Scales we test, <span class="m">w</span></th><td class="num">1, 2, 4, 7.5, 10, 15, 20</td><td class="num">1, 2, 3, 4, 5, 7, 10</td></tr>
+    <tr><th>Run time on the cluster</th><td class="num">about 15 min</td><td class="num">about 3 h</td></tr>
+   </tbody>
+  </table>
+  <p class="small" style="max-width:76ch">Newer models are used with lower guidance, so Z-Image gets a narrower range. Its pipeline expects <span class="m">w</span> − 1 instead of <span class="m">w</span>; our code converts so both models are reported on the same scale.</p>
+ </div></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" aria-label="Experiment design">
+ <div class="frame"><div class="in">
+  <h2>Everything is held fixed except the guidance scale</h2>
+  <div class="cols wide">
+   <div class="fig"><svg id="grid" viewBox="0 0 640 380" role="img" aria-label="One grid per prompt: 4 seeds as rows, 7 guidance scales as columns"></svg></div>
+   <div style="display:grid;gap:calc(var(--s)*1.6)">
+    <p class="formula" style="font-size:max(20px,calc(var(--s)*2.5))">10 × 7 × 4 = 280</p>
+    <p>prompts × scales × seeds, per model, so 560 images in total.</p>
+    <ul class="plain">
+     <li>Same four seeds for every prompt and scale: the starting noise is identical, so a row differs only in <span class="m">w</span>.</li>
+     <li>Fixed steps, sampler and resolution per model, no negative prompt.</li>
+     <li>Noise generated on the CPU, so it does not depend on which GPU the job lands on.</li>
+    </ul>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" aria-label="Prompts">
+ <div class="frame"><div class="in">
+  <h2>Five easy prompts and five that models are known to get wrong</h2>
+  <div class="prompts">
+   <div><h3>Simple</h3><ol>
+    <li class="q">a red apple on a wooden table</li>
+    <li class="q">a lighthouse on a cliff at sunset</li>
+    <li class="q">a cat sleeping on a sofa</li>
+    <li class="q">a bowl of ramen</li>
+    <li class="q">a watercolor painting of a sailboat</li>
+   </ol></div>
+   <div><h3>Complex</h3><ol>
+    <li><span class="q">three blue cubes stacked on top of a yellow sphere, studio lighting, white background</span><span class="why">Counting and spatial layout</span></li>
+    <li><span class="q">a red cup next to a green book on a white desk</span><span class="why">Attribute binding: which colour goes on which object</span></li>
+    <li><span class="q">a dog to the left of a cat, both sitting on a blue carpet</span><span class="why">Spatial relation</span></li>
+    <li><span class="q">a wooden sign that says “OPEN” hanging on a cafe door</span><span class="why">Text rendering</span></li>
+    <li><span class="q">five yellow balloons tied to a red mailbox</span><span class="why">Counting</span></li>
+   </ol></div>
+  </div>
+  <p class="small">Draft list, still open to change before the real runs.</p>
+ </div></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" aria-label="Measurements">
+ <div class="frame"><div class="in">
+  <h2>Three things we measure on every image</h2>
+  <div class="measure">
+   <div><h3>Alignment</h3><p>Does the image show what the prompt says?</p><p class="small">Cosine similarity between the image and the prompt, both embedded with CLIP ViT-B/32. One number per image.</p></div>
+   <div><h3>Diversity</h3><p>Do different seeds still give different images?</p><p class="small">Mean pairwise distance between the four seeds' images in CLIP image space. One number per prompt and scale.</p></div>
+   <div class="open"><h3>Visual quality</h3><p>Does it still look like a good picture?</p><p class="small">Not settled yet. FID needs thousands of images, we have 280 per model. For now: looking at the grids side by side.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" aria-label="Expected results">
+ <div class="frame"><div class="in">
+  <h2>What we expect to see</h2>
+  <div class="curves" id="curves"></div>
+  <ul class="plain">
+   <li>Z-Image peaks at a lower <span class="m">w</span> than SD 1.5, and degrades faster past it.</li>
+   <li>Guidance helps simple prompts quickly; on counting and text it raises CLIP score without making the image correct.</li>
+  </ul>
+  <p class="small">Sketched hypotheses, not data: nothing has been generated yet. Shaded: the usual range, <span class="m">w</span> from 4 to 10. Magenta: over-guided.</p>
+ </div></div>
+</section>
+
+</main>
+<nav aria-label="Slide controls">
+ <button id="prev" aria-label="Previous slide">‹</button>
+ <span id="count" aria-live="polite">1 / 8</span>
+ <button id="next" aria-label="Next slide">›</button>
+ <button id="fs" aria-label="Full screen">⤢</button>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* deck navigation */
+const deck=$('deck'),slides=[...deck.children];
+let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'})};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=slides.indexOf(e.target);$('count').textContent=(cur+1)+' / '+slides.length}},{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.matches('input')&&e.key.startsWith('Arrow'))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f')$('fs').click();
+});
+
+/* title: the title is "guided" */
+const cv=$('noise'),cx=cv.getContext('2d'),img=cx.createImageData(cv.width,cv.height);
+for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=v*.75;img.data[i+1]=v*.85;img.data[i+2]=v;img.data[i+3]=255}
+cx.putImageData(img,0,0);
+const ttl=$('ttl'),art=$('art'),wout=$('wout'),wcap=$('wcap'),dial=$('wdial');
+const cap=w=>w<1.5?'No guidance. The prompt barely steers the image; it comes out soft and generic.'
+  :w<5?'Light guidance. Closer to the prompt, still varied across seeds.'
+  :w<=10?'The usual range. Stable Diffusion 1.5 defaults to 7.5.'
+  :'Over-guided. Colours saturate, contrast burns in, every seed looks alike.';
+const paint=w=>{
+  const W=ttl.closest('.frame').clientWidth,t=Math.min(1,(w-1)/6.5),o=Math.max(0,Math.min(1,(w-7.5)/12.5));
+  const off=o*W*.004;
+  ttl.style.filter=`blur(${((1-t)**2*W*.011).toFixed(2)}px)`;
+  ttl.style.opacity=(.35+.65*t).toFixed(2);
+  ttl.style.textShadow=o?`${off}px 0 #FF3D8B,${-off}px 0 #3DE0FF,0 0 ${off*4}px rgba(255,61,139,.55)`:'none';
+  cv.style.opacity=(.85*(1-t)**1.3).toFixed(2);
+  art.style.filter=`contrast(${1+o*1.3}) saturate(${1+o*3})`;
+  wout.textContent='w = '+w;wcap.textContent=cap(w);
+};
+dial.oninput=()=>paint(+dial.value);
+if(reduce)paint(7.5);
+else{paint(1);let t0=null;const step=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/1800),e=1-(1-k)**3,w=Math.round((1+e*6.5)*2)/2;paint(w);dial.value=w;if(k<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),350)}
+new ResizeObserver(()=>paint(+dial.value)).observe(ttl);
+
+/* explainer: vector diagram */
+const vec=$('vec'),U=[48,300],D=[52,-24];
+const P=w=>[U[0]+w*D[0],U[1]+w*D[1]];
+const drawVec=w=>{
+  const p=P(w),c=P(1),end=P(10.4),hot=w>7.5;
+  const ticks=[2,4,7.5,10].map(t=>{const q=P(t);return `<line x1="${q[0]}" y1="${q[1]-6}" x2="${q[0]}" y2="${q[1]+6}" stroke="var(--rule)" stroke-width="2"/><text x="${q[0]+4}" y="${q[1]+26}" font-size="15" fill="var(--mid)" style="fill:var(--mid)">${t}</text>`}).join('');
+  vec.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+  <line x1="${c[0]}" y1="${c[1]}" x2="${end[0]}" y2="${end[1]}" stroke="var(--rule)" stroke-width="2" stroke-dasharray="5 6"/>
+  ${ticks}
+  <line x1="${U[0]}" y1="${U[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${hot?'var(--hot)':'var(--ink)'}" stroke-width="3" marker-end="url(#ah)"/>
+  <circle cx="${U[0]}" cy="${U[1]}" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+  <circle cx="${c[0]}" cy="${c[1]}" r="7" fill="var(--mid)"/>
+  <text x="${U[0]-10}" y="${U[1]+44}" font-size="17"><tspan style="font-family:var(--math)" font-style="italic" font-size="22">ε</tspan><tspan font-size="14" dy="5">∅</tspan><tspan dy="-5"> without prompt</tspan></text>
+  <text x="${c[0]+14}" y="${c[1]+34}" font-size="17"><tspan style="font-family:var(--math)" font-style="italic" font-size="22">ε</tspan><tspan font-size="14" dy="5">c</tspan><tspan dy="-5"> with prompt</tspan></text>
+  <circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${hot?'var(--hot)':'var(--ink)'}"/>
+  <text x="${Math.min(p[0],470)}" y="${p[1]-22}" font-size="17" text-anchor="middle" style="fill:${hot?'var(--hot)':'var(--ink)'}"><tspan style="font-family:var(--math)" font-style="italic" font-size="22">ε̃</tspan> at w = ${w}</text>`;
+};
+$('wvec').oninput=e=>drawVec(+e.target.value);drawVec(4);
+
+/* experiment grid schematic */
+const G=$('grid'),ws=[1,2,4,7.5,10,15,20],x0=78,y0=46,cw=76,ch=66,gp=6;
+let g=ws.map((w,i)=>`<text x="${x0+i*cw+(cw-gp)/2}" y="${y0-14}" text-anchor="middle" font-size="17" style="font-family:var(--math)" font-style="italic">${i?'':'w = '}${w}</text>`).join('');
+for(let r=0;r<4;r++){g+=`<text x="${x0-12}" y="${y0+r*ch+ch/2+3}" text-anchor="end" font-size="15" style="fill:var(--mid)">seed ${r}</text>`;
+  for(let i=0;i<7;i++)g+=`<rect x="${x0+i*cw}" y="${y0+r*ch}" width="${cw-gp}" height="${ch-gp}" rx="2" fill="var(--wash)" ${i===3?'stroke="var(--ink)" stroke-width="2"':''}/>`;}
+g+=`<text x="${x0}" y="${y0+4*ch+30}" font-size="16">One grid per prompt and model. Along a row only <tspan style="font-family:var(--math)" font-style="italic">w</tspan> changes.</text><text x="${x0}" y="${y0+4*ch+54}" font-size="16" style="fill:var(--mid)">Outlined column: the SD 1.5 default.</text>`;
+G.innerHTML=g;
+
+/* expected curves (hypotheses) */
+const L=Math.log,xs=w=>34+250*L(w)/L(20),ys=v=>160-128*v;
+const curves=[
+  ['Alignment','rises fast, then flattens',w=>.92*(1-Math.exp(-(w-1)/2.2))-(w>12?.012*(w-12):0)],
+  ['Diversity','falls steadily',w=>.9/(1+.32*(w-1))+.05],
+  ['Visual quality','peaks, then degrades',w=>.08+.84*Math.exp(-((L(w)-L(5.5))**2)/(2*.6**2))]];
+const pts=(f,a,b)=>{let s=[];for(let w=a;w<=b+1e-9;w+=.1)s.push(xs(w).toFixed(1)+','+ys(f(w)).toFixed(1));return s.join(' ')};
+$('curves').innerHTML=curves.map(([n,d,f])=>`<figure><figcaption>${n}</figcaption>
+<svg viewBox="0 0 300 200" role="img" aria-label="${n} expected to ${d} as w increases">
+ <rect x="${xs(4)}" y="20" width="${xs(10)-xs(4)}" height="140" fill="var(--wash)"/>
+ <line x1="34" y1="160" x2="290" y2="160" stroke="var(--ink)" stroke-width="1.5"/>
+ <line x1="34" y1="20" x2="34" y2="160" stroke="var(--ink)" stroke-width="1.5"/>
+ <polyline points="${pts(f,1,10)}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+ <polyline points="${pts(f,10,20)}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+ ${[1,4,10,20].map(w=>`<text x="${xs(w)}" y="180" text-anchor="middle" font-size="14" style="font-family:var(--math)" font-style="italic">${w}</text>`).join('')}
+ <text x="290" y="196" text-anchor="end" font-size="13" style="fill:var(--mid)">w, log scale</text>
+ <text x="40" y="16" font-size="13" style="fill:var(--mid)">${d}</text>
+</svg></figure>`).join('');
+}
+</script>
+</body>
+</html>

@@ -31,7 +31,7 @@ Per model: 10 prompts × 7 scales × 4 seeds = 280 images.
 | Task | Status | Owner |
 |---|---|---|
 | Cluster setup + generation code | written, not yet run | |
-| Prompts | draft | |
+| Prompts | done | |
 | Generate images | to do | |
 | Scoring + analysis | to do | |
 | Report | to do | both |
