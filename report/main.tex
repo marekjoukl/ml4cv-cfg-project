@@ -7,13 +7,15 @@
 %   - cite every paper, model, library and code source, with version or access date
 %
 % Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
-%         The reference style IEEEtran.bst comes with Overleaf and with a full TeX Live. This folder
-%         can be uploaded to Overleaf as it is.
+%         IEEEtran.cls is from the course template. IEEEtran.bst (the reference style, version 1.14)
+%         is from CTAN, so that the folder also builds with a small TeX installation. The folder can
+%         be uploaded to Overleaf as it is.
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
+\usepackage{url}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \begin{document}
@@ -47,7 +49,7 @@ Write this last, in 4 to 6 sentences: the question, what we did, the main result
 \label{sec:intro}
 \begin{itemize}
   \item Text-to-image diffusion models and why the prompt alone steers them weakly \cite{rombach2022ldm}.
-  \item Classifier-free guidance \cite{ho2021cfg}: one number, the guidance scale $w$, sets how hard the image is pushed towards the prompt.
+  \item Classifier-free guidance \cite{ho2022cfg}: one number, the guidance scale $w$, sets how hard the image is pushed towards the prompt.
   \item The known trade-off: better match to the prompt against less variety and, at high $w$, worse pictures.
   \item Our three questions: (1) how do alignment, diversity and quality change with $w$; (2) is there a best $w$, and is it the same for an older and a newer model; (3) does guidance fix hard prompts?
   \item What we did, in two sentences.
@@ -65,13 +67,13 @@ Write this last, in 4 to 6 sentences: the question, what we did, the main result
     \tilde{\epsilon} = \epsilon_{\varnothing} + w \, (\epsilon_{c} - \epsilon_{\varnothing}) ,
     \label{eq:cfg}
   \end{equation}
-  so $w = 1$ is the model without guidance. Say which convention each library uses (Z-Image takes $w - 1$).
+  so $w = 1$ is the model without guidance; this is the $w$ of \cite{saharia2022imagen}. Say which convention each library uses (Z-Image takes $w - 1$).
 \end{itemize}
 
 \subsection{Models}
 \begin{itemize}
-  \item Stable Diffusion 1.5: latent diffusion with a U-Net \cite{rombach2022ldm}, DDIM sampler \cite{song2021ddim}, 30 steps, $512 \times 512$.
-  \item Z-Image (base): transformer trained with flow matching, 30 steps, $1024 \times 1024$. Why this model, and why not a distilled one.
+  \item Stable Diffusion 1.5 \cite{sd15card}: latent diffusion with a U-Net \cite{rombach2022ldm}, DDIM sampler \cite{song2021ddim}, 30 steps, $512 \times 512$.
+  \item Z-Image (base) \cite{zimage2025,zimagecard}: transformer trained with flow matching \cite{lipman2023flow}, 30 steps, $1024 \times 1024$. Why this model, and why not a distilled one.
 \end{itemize}
 
 \subsection{Measures}
@@ -90,7 +92,7 @@ Write this last, in 4 to 6 sentences: the question, what we did, the main result
 \begin{itemize}
   \item Prompts: 5 simple and 5 complex, with the rule that separates them; the categories follow GenEval \cite{ghosh2023geneval}. One table.
   \item Scales $w \in \{1, 2, 3, 4, 5, 7.5, 10, 15, 20\}$, 4 seeds, so 360 images per model. Everything except $w$ is fixed; the same seed gives the same starting noise.
-  \item Hardware, library versions, run time.
+  \item Hardware, library versions \cite{diffusers,wolf2020transformers}, run time.
 \end{itemize}
 
 \subsection{Results}

@@ -1,13 +1,26 @@
-% Check every entry against the paper before the hand-in (authors, title, venue, year).
-% Long author lists are shortened with "and others"; BibTeX prints them as "et al.".
+% Checked on 2026-12-14. Titles and authors: arXiv. Venues and years: the arXiv record of the paper,
+% the PMLR page (CLIP), the ACL Anthology (Transformers) and OpenAlex (GenEval, Imagen, flow matching).
+% Lists of more than six authors are shortened with "and others"; BibTeX prints them as "et al.".
+% Before the hand-in: read the entries once more, and update the versions and the access dates.
 
-@inproceedings{ho2021cfg,
-  author    = {Ho, Jonathan and Salimans, Tim},
-  title     = {Classifier-Free Diffusion Guidance},
-  booktitle = {NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications},
-  year      = {2021},
-  note      = {arXiv:2207.12598}
+% --- the method ---------------------------------------------------------------------------------
+
+@article{ho2022cfg,
+  author  = {Ho, Jonathan and Salimans, Tim},
+  title   = {Classifier-Free Diffusion Guidance},
+  journal = {arXiv preprint arXiv:2207.12598},
+  year    = {2022},
+  note    = {A short version appeared in the NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications}
 }
+
+@inproceedings{saharia2022imagen,
+  author    = {Saharia, Chitwan and others},
+  title     = {Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022}
+}
+
+% --- the models -----------------------------------------------------------------------------------
 
 @inproceedings{rombach2022ldm,
   author    = {Rombach, Robin and Blattmann, Andreas and Lorenz, Dominik and Esser, Patrick and Ommer, Bj{\"o}rn},
@@ -23,10 +36,41 @@
   year      = {2021}
 }
 
+@article{zimage2025,
+  author  = {{Z-Image Team} and Cai, Huanqia and others},
+  title   = {{Z-Image}: An Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer},
+  journal = {arXiv preprint arXiv:2511.22699},
+  year    = {2025}
+}
+
+@inproceedings{lipman2023flow,
+  author    = {Lipman, Yaron and Chen, Ricky T. Q. and Ben-Hamu, Heli and Nickel, Maximilian and Le, Matt},
+  title     = {Flow Matching for Generative Modeling},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@misc{sd15card,
+  title        = {{Stable Diffusion} v1-5 Model Card},
+  howpublished = {Hugging Face, \url{https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5}},
+  note         = {Accessed 14 Dec. 2026}
+}
+
+@misc{zimagecard,
+  title        = {{Z-Image} Model Card},
+  howpublished = {Hugging Face, \url{https://huggingface.co/Tongyi-MAI/Z-Image}},
+  note         = {Accessed 14 Dec. 2026}
+}
+
+% --- the measures and the prompts -----------------------------------------------------------------
+
 @inproceedings{radford2021clip,
   author    = {Radford, Alec and others},
   title     = {Learning Transferable Visual Models From Natural Language Supervision},
-  booktitle = {International Conference on Machine Learning (ICML)},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {139},
+  pages     = {8748--8763},
   year      = {2021}
 }
 
@@ -37,23 +81,29 @@
   year      = {2021}
 }
 
-@inproceedings{saharia2022imagen,
-  author    = {Saharia, Chitwan and others},
-  title     = {Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  year      = {2022},
-  note      = {arXiv:2205.11487}
-}
-
 @inproceedings{ghosh2023geneval,
   author    = {Ghosh, Dhruba and Hajishirzi, Hannaneh and Schmidt, Ludwig},
   title     = {{GenEval}: An Object-Focused Framework for Evaluating Text-to-Image Alignment},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2023}
 }
 
-% Still to add (find the correct entry first):
-%   - the Z-Image paper and its model card (with access date)
-%   - flow matching (Lipman et al.)
-%   - the diffusers and transformers libraries, with the versions from results/versions.txt
-%   - the Stable Diffusion 1.5 model card (with access date)
+% --- the software (versions as in results/versions.txt) -------------------------------------------
+
+@misc{diffusers,
+  author       = {von Platen, Patrick and others},
+  title        = {Diffusers: State-of-the-art diffusion models},
+  howpublished = {\url{https://github.com/huggingface/diffusers}},
+  note         = {Version 0.43.0}
+}
+
+@inproceedings{wolf2020transformers,
+  author    = {Wolf, Thomas and others},
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations},
+  pages     = {38--45},
+  year      = {2020},
+  note      = {Version 5.23.0 used}
+}
+
+% Not added yet: PyTorch (the paper to cite and the version, 2.14.1).
