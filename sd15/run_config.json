@@ -1,0 +1,33 @@
+{
+  "model": "sd15",
+  "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scales": [
+    1.0,
+    7.5
+  ],
+  "seeds": [
+    0
+  ],
+  "steps": 30,
+  "size": 512,
+  "sampler": "DDIM (eta = 0)",
+  "dtype": "torch.float16",
+  "negative_prompt": "",
+  "guidance_convention": "standard w; Z-Image gets w - 1",
+  "generator": "torch.Generator('cpu')",
+  "prompts": [
+    {
+      "id": "s1",
+      "category": "simple",
+      "challenge": "",
+      "prompt": "a photo of a dog"
+    }
+  ],
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "offload": false,
+  "model_load_seconds": 48.3,
+  "torch": "2.14.1+cu126",
+  "diffusers": "0.43.0",
+  "transformers": "5.23.0",
+  "slurm_job_id": "229576"
+}
