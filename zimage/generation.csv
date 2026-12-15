@@ -1,0 +1,3 @@
+model,prompt_id,category,challenge,prompt,seed,w,pipeline_guidance_scale,steps,height,width,seconds,peak_mem_gb,file
+zimage,s1,simple,,a photo of a dog,0,1.0,0.0,30,1024,1024,13.06,21.67,images/s1_seed0_w1.png
+zimage,s1,simple,,a photo of a dog,0,5.0,4.0,30,1024,1024,25.23,21.67,images/s1_seed0_w5.png
