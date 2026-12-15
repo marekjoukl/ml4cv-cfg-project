@@ -3,10 +3,20 @@
   "repo": "Tongyi-MAI/Z-Image",
   "scales": [
     1.0,
-    5.0
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    7.5,
+    10.0,
+    15.0,
+    20.0
   ],
   "seeds": [
-    0
+    0,
+    1,
+    2,
+    3
   ],
   "steps": 30,
   "size": 1024,
@@ -21,13 +31,67 @@
       "category": "simple",
       "challenge": "",
       "prompt": "a photo of a dog"
+    },
+    {
+      "id": "s2",
+      "category": "simple",
+      "challenge": "",
+      "prompt": "a photo of a bowl of ramen"
+    },
+    {
+      "id": "s3",
+      "category": "simple",
+      "challenge": "",
+      "prompt": "a photo of a sailboat"
+    },
+    {
+      "id": "s4",
+      "category": "simple",
+      "challenge": "",
+      "prompt": "a photo of a lighthouse"
+    },
+    {
+      "id": "s5",
+      "category": "simple",
+      "challenge": "",
+      "prompt": "a photo of a sunflower"
+    },
+    {
+      "id": "c1",
+      "category": "complex",
+      "challenge": "two objects",
+      "prompt": "a photo of a giraffe and a toaster"
+    },
+    {
+      "id": "c2",
+      "category": "complex",
+      "challenge": "counting",
+      "prompt": "a photo of four apples"
+    },
+    {
+      "id": "c3",
+      "category": "complex",
+      "challenge": "colour binding",
+      "prompt": "a photo of a blue backpack and a yellow umbrella"
+    },
+    {
+      "id": "c4",
+      "category": "complex",
+      "challenge": "spatial relation",
+      "prompt": "a photo of a cup to the left of a laptop"
+    },
+    {
+      "id": "c5",
+      "category": "complex",
+      "challenge": "text rendering",
+      "prompt": "a photo of a sign that says \"HELLO\""
     }
   ],
   "gpu": "NVIDIA A100-PCIE-40GB",
   "offload": false,
-  "model_load_seconds": 206.6,
+  "model_load_seconds": 64.9,
   "torch": "2.14.1+cu126",
   "diffusers": "0.43.0",
   "transformers": "5.23.0",
-  "slurm_job_id": "229577"
+  "slurm_job_id": "229605"
 }

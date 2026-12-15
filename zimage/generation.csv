@@ -1,3 +1,361 @@
 model,prompt_id,category,challenge,prompt,seed,w,pipeline_guidance_scale,steps,height,width,seconds,peak_mem_gb,file
 zimage,s1,simple,,a photo of a dog,0,1.0,0.0,30,1024,1024,13.06,21.67,images/s1_seed0_w1.png
 zimage,s1,simple,,a photo of a dog,0,5.0,4.0,30,1024,1024,25.23,21.67,images/s1_seed0_w5.png
+zimage,s1,simple,,a photo of a dog,0,2.0,1.0,30,1024,1024,25.23,21.67,images/s1_seed0_w2.png
+zimage,s1,simple,,a photo of a dog,0,3.0,2.0,30,1024,1024,25.31,21.67,images/s1_seed0_w3.png
+zimage,s1,simple,,a photo of a dog,0,4.0,3.0,30,1024,1024,25.37,21.67,images/s1_seed0_w4.png
+zimage,s1,simple,,a photo of a dog,0,7.5,6.5,30,1024,1024,25.41,21.67,images/s1_seed0_w7.5.png
+zimage,s1,simple,,a photo of a dog,0,10.0,9.0,30,1024,1024,25.41,21.67,images/s1_seed0_w10.png
+zimage,s1,simple,,a photo of a dog,0,15.0,14.0,30,1024,1024,25.43,21.67,images/s1_seed0_w15.png
+zimage,s1,simple,,a photo of a dog,0,20.0,19.0,30,1024,1024,25.42,21.67,images/s1_seed0_w20.png
+zimage,s1,simple,,a photo of a dog,1,1.0,0.0,30,1024,1024,13.17,21.67,images/s1_seed1_w1.png
+zimage,s1,simple,,a photo of a dog,1,2.0,1.0,30,1024,1024,25.44,21.67,images/s1_seed1_w2.png
+zimage,s1,simple,,a photo of a dog,1,3.0,2.0,30,1024,1024,25.44,21.67,images/s1_seed1_w3.png
+zimage,s1,simple,,a photo of a dog,1,4.0,3.0,30,1024,1024,25.44,21.67,images/s1_seed1_w4.png
+zimage,s1,simple,,a photo of a dog,1,5.0,4.0,30,1024,1024,25.43,21.67,images/s1_seed1_w5.png
+zimage,s1,simple,,a photo of a dog,1,7.5,6.5,30,1024,1024,25.43,21.67,images/s1_seed1_w7.5.png
+zimage,s1,simple,,a photo of a dog,1,10.0,9.0,30,1024,1024,25.44,21.67,images/s1_seed1_w10.png
+zimage,s1,simple,,a photo of a dog,1,15.0,14.0,30,1024,1024,25.43,21.67,images/s1_seed1_w15.png
+zimage,s1,simple,,a photo of a dog,1,20.0,19.0,30,1024,1024,25.43,21.67,images/s1_seed1_w20.png
+zimage,s1,simple,,a photo of a dog,2,1.0,0.0,30,1024,1024,13.15,21.67,images/s1_seed2_w1.png
+zimage,s1,simple,,a photo of a dog,2,2.0,1.0,30,1024,1024,25.44,21.67,images/s1_seed2_w2.png
+zimage,s1,simple,,a photo of a dog,2,3.0,2.0,30,1024,1024,25.44,21.67,images/s1_seed2_w3.png
+zimage,s1,simple,,a photo of a dog,2,4.0,3.0,30,1024,1024,25.44,21.67,images/s1_seed2_w4.png
+zimage,s1,simple,,a photo of a dog,2,5.0,4.0,30,1024,1024,25.44,21.67,images/s1_seed2_w5.png
+zimage,s1,simple,,a photo of a dog,2,7.5,6.5,30,1024,1024,25.43,21.67,images/s1_seed2_w7.5.png
+zimage,s1,simple,,a photo of a dog,2,10.0,9.0,30,1024,1024,25.43,21.67,images/s1_seed2_w10.png
+zimage,s1,simple,,a photo of a dog,2,15.0,14.0,30,1024,1024,25.43,21.67,images/s1_seed2_w15.png
+zimage,s1,simple,,a photo of a dog,2,20.0,19.0,30,1024,1024,25.43,21.67,images/s1_seed2_w20.png
+zimage,s1,simple,,a photo of a dog,3,1.0,0.0,30,1024,1024,13.15,21.67,images/s1_seed3_w1.png
+zimage,s1,simple,,a photo of a dog,3,2.0,1.0,30,1024,1024,25.44,21.67,images/s1_seed3_w2.png
+zimage,s1,simple,,a photo of a dog,3,3.0,2.0,30,1024,1024,25.43,21.67,images/s1_seed3_w3.png
+zimage,s1,simple,,a photo of a dog,3,4.0,3.0,30,1024,1024,25.43,21.67,images/s1_seed3_w4.png
+zimage,s1,simple,,a photo of a dog,3,5.0,4.0,30,1024,1024,25.42,21.67,images/s1_seed3_w5.png
+zimage,s1,simple,,a photo of a dog,3,7.5,6.5,30,1024,1024,25.42,21.67,images/s1_seed3_w7.5.png
+zimage,s1,simple,,a photo of a dog,3,10.0,9.0,30,1024,1024,25.42,21.67,images/s1_seed3_w10.png
+zimage,s1,simple,,a photo of a dog,3,15.0,14.0,30,1024,1024,25.43,21.67,images/s1_seed3_w15.png
+zimage,s1,simple,,a photo of a dog,3,20.0,19.0,30,1024,1024,25.42,21.67,images/s1_seed3_w20.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,1.0,0.0,30,1024,1024,13.2,21.67,images/s2_seed0_w1.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,2.0,1.0,30,1024,1024,25.41,21.67,images/s2_seed0_w2.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,3.0,2.0,30,1024,1024,25.43,21.67,images/s2_seed0_w3.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,4.0,3.0,30,1024,1024,25.42,21.67,images/s2_seed0_w4.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,5.0,4.0,30,1024,1024,25.43,21.67,images/s2_seed0_w5.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,7.5,6.5,30,1024,1024,25.43,21.67,images/s2_seed0_w7.5.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,10.0,9.0,30,1024,1024,25.42,21.67,images/s2_seed0_w10.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,15.0,14.0,30,1024,1024,25.42,21.67,images/s2_seed0_w15.png
+zimage,s2,simple,,a photo of a bowl of ramen,0,20.0,19.0,30,1024,1024,25.41,21.67,images/s2_seed0_w20.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,1.0,0.0,30,1024,1024,13.14,21.67,images/s2_seed1_w1.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,2.0,1.0,30,1024,1024,25.43,21.67,images/s2_seed1_w2.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,3.0,2.0,30,1024,1024,25.44,21.67,images/s2_seed1_w3.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,4.0,3.0,30,1024,1024,25.43,21.67,images/s2_seed1_w4.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,5.0,4.0,30,1024,1024,25.43,21.67,images/s2_seed1_w5.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,7.5,6.5,30,1024,1024,25.43,21.67,images/s2_seed1_w7.5.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,10.0,9.0,30,1024,1024,25.42,21.67,images/s2_seed1_w10.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,15.0,14.0,30,1024,1024,25.43,21.67,images/s2_seed1_w15.png
+zimage,s2,simple,,a photo of a bowl of ramen,1,20.0,19.0,30,1024,1024,25.41,21.67,images/s2_seed1_w20.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,1.0,0.0,30,1024,1024,13.15,21.67,images/s2_seed2_w1.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,2.0,1.0,30,1024,1024,25.43,21.67,images/s2_seed2_w2.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,3.0,2.0,30,1024,1024,25.43,21.67,images/s2_seed2_w3.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,4.0,3.0,30,1024,1024,25.42,21.67,images/s2_seed2_w4.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,5.0,4.0,30,1024,1024,25.44,21.67,images/s2_seed2_w5.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,7.5,6.5,30,1024,1024,25.43,21.67,images/s2_seed2_w7.5.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,10.0,9.0,30,1024,1024,25.43,21.67,images/s2_seed2_w10.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,15.0,14.0,30,1024,1024,25.41,21.67,images/s2_seed2_w15.png
+zimage,s2,simple,,a photo of a bowl of ramen,2,20.0,19.0,30,1024,1024,25.41,21.67,images/s2_seed2_w20.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,1.0,0.0,30,1024,1024,13.14,21.67,images/s2_seed3_w1.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,2.0,1.0,30,1024,1024,25.43,21.67,images/s2_seed3_w2.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,3.0,2.0,30,1024,1024,25.43,21.67,images/s2_seed3_w3.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,4.0,3.0,30,1024,1024,25.43,21.67,images/s2_seed3_w4.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,5.0,4.0,30,1024,1024,25.43,21.67,images/s2_seed3_w5.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,7.5,6.5,30,1024,1024,25.43,21.67,images/s2_seed3_w7.5.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,10.0,9.0,30,1024,1024,25.43,21.67,images/s2_seed3_w10.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,15.0,14.0,30,1024,1024,25.42,21.67,images/s2_seed3_w15.png
+zimage,s2,simple,,a photo of a bowl of ramen,3,20.0,19.0,30,1024,1024,25.41,21.67,images/s2_seed3_w20.png
+zimage,s3,simple,,a photo of a sailboat,0,1.0,0.0,30,1024,1024,13.19,21.67,images/s3_seed0_w1.png
+zimage,s3,simple,,a photo of a sailboat,0,2.0,1.0,30,1024,1024,25.41,21.67,images/s3_seed0_w2.png
+zimage,s3,simple,,a photo of a sailboat,0,3.0,2.0,30,1024,1024,25.43,21.67,images/s3_seed0_w3.png
+zimage,s3,simple,,a photo of a sailboat,0,4.0,3.0,30,1024,1024,25.44,21.67,images/s3_seed0_w4.png
+zimage,s3,simple,,a photo of a sailboat,0,5.0,4.0,30,1024,1024,25.44,21.67,images/s3_seed0_w5.png
+zimage,s3,simple,,a photo of a sailboat,0,7.5,6.5,30,1024,1024,25.44,21.67,images/s3_seed0_w7.5.png
+zimage,s3,simple,,a photo of a sailboat,0,10.0,9.0,30,1024,1024,25.44,21.67,images/s3_seed0_w10.png
+zimage,s3,simple,,a photo of a sailboat,0,15.0,14.0,30,1024,1024,25.43,21.67,images/s3_seed0_w15.png
+zimage,s3,simple,,a photo of a sailboat,0,20.0,19.0,30,1024,1024,25.42,21.67,images/s3_seed0_w20.png
+zimage,s3,simple,,a photo of a sailboat,1,1.0,0.0,30,1024,1024,13.15,21.67,images/s3_seed1_w1.png
+zimage,s3,simple,,a photo of a sailboat,1,2.0,1.0,30,1024,1024,25.45,21.67,images/s3_seed1_w2.png
+zimage,s3,simple,,a photo of a sailboat,1,3.0,2.0,30,1024,1024,25.44,21.67,images/s3_seed1_w3.png
+zimage,s3,simple,,a photo of a sailboat,1,4.0,3.0,30,1024,1024,25.44,21.67,images/s3_seed1_w4.png
+zimage,s3,simple,,a photo of a sailboat,1,5.0,4.0,30,1024,1024,25.44,21.67,images/s3_seed1_w5.png
+zimage,s3,simple,,a photo of a sailboat,1,7.5,6.5,30,1024,1024,25.43,21.67,images/s3_seed1_w7.5.png
+zimage,s3,simple,,a photo of a sailboat,1,10.0,9.0,30,1024,1024,25.44,21.67,images/s3_seed1_w10.png
+zimage,s3,simple,,a photo of a sailboat,1,15.0,14.0,30,1024,1024,25.43,21.67,images/s3_seed1_w15.png
+zimage,s3,simple,,a photo of a sailboat,1,20.0,19.0,30,1024,1024,25.43,21.67,images/s3_seed1_w20.png
+zimage,s3,simple,,a photo of a sailboat,2,1.0,0.0,30,1024,1024,13.14,21.67,images/s3_seed2_w1.png
+zimage,s3,simple,,a photo of a sailboat,2,2.0,1.0,30,1024,1024,25.44,21.67,images/s3_seed2_w2.png
+zimage,s3,simple,,a photo of a sailboat,2,3.0,2.0,30,1024,1024,25.43,21.67,images/s3_seed2_w3.png
+zimage,s3,simple,,a photo of a sailboat,2,4.0,3.0,30,1024,1024,25.43,21.67,images/s3_seed2_w4.png
+zimage,s3,simple,,a photo of a sailboat,2,5.0,4.0,30,1024,1024,25.44,21.67,images/s3_seed2_w5.png
+zimage,s3,simple,,a photo of a sailboat,2,7.5,6.5,30,1024,1024,25.44,21.67,images/s3_seed2_w7.5.png
+zimage,s3,simple,,a photo of a sailboat,2,10.0,9.0,30,1024,1024,25.43,21.67,images/s3_seed2_w10.png
+zimage,s3,simple,,a photo of a sailboat,2,15.0,14.0,30,1024,1024,25.42,21.67,images/s3_seed2_w15.png
+zimage,s3,simple,,a photo of a sailboat,2,20.0,19.0,30,1024,1024,25.41,21.67,images/s3_seed2_w20.png
+zimage,s3,simple,,a photo of a sailboat,3,1.0,0.0,30,1024,1024,13.15,21.67,images/s3_seed3_w1.png
+zimage,s3,simple,,a photo of a sailboat,3,2.0,1.0,30,1024,1024,25.43,21.67,images/s3_seed3_w2.png
+zimage,s3,simple,,a photo of a sailboat,3,3.0,2.0,30,1024,1024,25.44,21.67,images/s3_seed3_w3.png
+zimage,s3,simple,,a photo of a sailboat,3,4.0,3.0,30,1024,1024,25.44,21.67,images/s3_seed3_w4.png
+zimage,s3,simple,,a photo of a sailboat,3,5.0,4.0,30,1024,1024,25.44,21.67,images/s3_seed3_w5.png
+zimage,s3,simple,,a photo of a sailboat,3,7.5,6.5,30,1024,1024,25.44,21.67,images/s3_seed3_w7.5.png
+zimage,s3,simple,,a photo of a sailboat,3,10.0,9.0,30,1024,1024,25.43,21.67,images/s3_seed3_w10.png
+zimage,s3,simple,,a photo of a sailboat,3,15.0,14.0,30,1024,1024,25.43,21.67,images/s3_seed3_w15.png
+zimage,s3,simple,,a photo of a sailboat,3,20.0,19.0,30,1024,1024,25.42,21.67,images/s3_seed3_w20.png
+zimage,s4,simple,,a photo of a lighthouse,0,1.0,0.0,30,1024,1024,13.17,21.67,images/s4_seed0_w1.png
+zimage,s4,simple,,a photo of a lighthouse,0,2.0,1.0,30,1024,1024,25.41,21.67,images/s4_seed0_w2.png
+zimage,s4,simple,,a photo of a lighthouse,0,3.0,2.0,30,1024,1024,25.42,21.67,images/s4_seed0_w3.png
+zimage,s4,simple,,a photo of a lighthouse,0,4.0,3.0,30,1024,1024,25.43,21.67,images/s4_seed0_w4.png
+zimage,s4,simple,,a photo of a lighthouse,0,5.0,4.0,30,1024,1024,25.42,21.67,images/s4_seed0_w5.png
+zimage,s4,simple,,a photo of a lighthouse,0,7.5,6.5,30,1024,1024,25.42,21.67,images/s4_seed0_w7.5.png
+zimage,s4,simple,,a photo of a lighthouse,0,10.0,9.0,30,1024,1024,25.43,21.67,images/s4_seed0_w10.png
+zimage,s4,simple,,a photo of a lighthouse,0,15.0,14.0,30,1024,1024,25.43,21.67,images/s4_seed0_w15.png
+zimage,s4,simple,,a photo of a lighthouse,0,20.0,19.0,30,1024,1024,25.43,21.67,images/s4_seed0_w20.png
+zimage,s4,simple,,a photo of a lighthouse,1,1.0,0.0,30,1024,1024,13.14,21.67,images/s4_seed1_w1.png
+zimage,s4,simple,,a photo of a lighthouse,1,2.0,1.0,30,1024,1024,25.43,21.67,images/s4_seed1_w2.png
+zimage,s4,simple,,a photo of a lighthouse,1,3.0,2.0,30,1024,1024,25.44,21.67,images/s4_seed1_w3.png
+zimage,s4,simple,,a photo of a lighthouse,1,4.0,3.0,30,1024,1024,25.44,21.67,images/s4_seed1_w4.png
+zimage,s4,simple,,a photo of a lighthouse,1,5.0,4.0,30,1024,1024,25.44,21.67,images/s4_seed1_w5.png
+zimage,s4,simple,,a photo of a lighthouse,1,7.5,6.5,30,1024,1024,25.44,21.67,images/s4_seed1_w7.5.png
+zimage,s4,simple,,a photo of a lighthouse,1,10.0,9.0,30,1024,1024,25.43,21.67,images/s4_seed1_w10.png
+zimage,s4,simple,,a photo of a lighthouse,1,15.0,14.0,30,1024,1024,25.43,21.67,images/s4_seed1_w15.png
+zimage,s4,simple,,a photo of a lighthouse,1,20.0,19.0,30,1024,1024,25.43,21.67,images/s4_seed1_w20.png
+zimage,s4,simple,,a photo of a lighthouse,2,1.0,0.0,30,1024,1024,13.15,21.67,images/s4_seed2_w1.png
+zimage,s4,simple,,a photo of a lighthouse,2,2.0,1.0,30,1024,1024,25.43,21.67,images/s4_seed2_w2.png
+zimage,s4,simple,,a photo of a lighthouse,2,3.0,2.0,30,1024,1024,25.44,21.67,images/s4_seed2_w3.png
+zimage,s4,simple,,a photo of a lighthouse,2,4.0,3.0,30,1024,1024,25.43,21.67,images/s4_seed2_w4.png
+zimage,s4,simple,,a photo of a lighthouse,2,5.0,4.0,30,1024,1024,25.43,21.67,images/s4_seed2_w5.png
+zimage,s4,simple,,a photo of a lighthouse,2,7.5,6.5,30,1024,1024,25.42,21.67,images/s4_seed2_w7.5.png
+zimage,s4,simple,,a photo of a lighthouse,2,10.0,9.0,30,1024,1024,25.43,21.67,images/s4_seed2_w10.png
+zimage,s4,simple,,a photo of a lighthouse,2,15.0,14.0,30,1024,1024,25.42,21.67,images/s4_seed2_w15.png
+zimage,s4,simple,,a photo of a lighthouse,2,20.0,19.0,30,1024,1024,25.43,21.67,images/s4_seed2_w20.png
+zimage,s4,simple,,a photo of a lighthouse,3,1.0,0.0,30,1024,1024,13.14,21.67,images/s4_seed3_w1.png
+zimage,s4,simple,,a photo of a lighthouse,3,2.0,1.0,30,1024,1024,25.43,21.67,images/s4_seed3_w2.png
+zimage,s4,simple,,a photo of a lighthouse,3,3.0,2.0,30,1024,1024,25.43,21.67,images/s4_seed3_w3.png
+zimage,s4,simple,,a photo of a lighthouse,3,4.0,3.0,30,1024,1024,25.43,21.67,images/s4_seed3_w4.png
+zimage,s4,simple,,a photo of a lighthouse,3,5.0,4.0,30,1024,1024,25.44,21.67,images/s4_seed3_w5.png
+zimage,s4,simple,,a photo of a lighthouse,3,7.5,6.5,30,1024,1024,25.43,21.67,images/s4_seed3_w7.5.png
+zimage,s4,simple,,a photo of a lighthouse,3,10.0,9.0,30,1024,1024,25.43,21.67,images/s4_seed3_w10.png
+zimage,s4,simple,,a photo of a lighthouse,3,15.0,14.0,30,1024,1024,25.43,21.67,images/s4_seed3_w15.png
+zimage,s4,simple,,a photo of a lighthouse,3,20.0,19.0,30,1024,1024,25.43,21.67,images/s4_seed3_w20.png
+zimage,s5,simple,,a photo of a sunflower,0,1.0,0.0,30,1024,1024,13.19,21.67,images/s5_seed0_w1.png
+zimage,s5,simple,,a photo of a sunflower,0,2.0,1.0,30,1024,1024,25.41,21.67,images/s5_seed0_w2.png
+zimage,s5,simple,,a photo of a sunflower,0,3.0,2.0,30,1024,1024,25.42,21.67,images/s5_seed0_w3.png
+zimage,s5,simple,,a photo of a sunflower,0,4.0,3.0,30,1024,1024,25.43,21.67,images/s5_seed0_w4.png
+zimage,s5,simple,,a photo of a sunflower,0,5.0,4.0,30,1024,1024,25.43,21.67,images/s5_seed0_w5.png
+zimage,s5,simple,,a photo of a sunflower,0,7.5,6.5,30,1024,1024,25.43,21.67,images/s5_seed0_w7.5.png
+zimage,s5,simple,,a photo of a sunflower,0,10.0,9.0,30,1024,1024,25.43,21.67,images/s5_seed0_w10.png
+zimage,s5,simple,,a photo of a sunflower,0,15.0,14.0,30,1024,1024,25.43,21.67,images/s5_seed0_w15.png
+zimage,s5,simple,,a photo of a sunflower,0,20.0,19.0,30,1024,1024,25.41,21.67,images/s5_seed0_w20.png
+zimage,s5,simple,,a photo of a sunflower,1,1.0,0.0,30,1024,1024,13.14,21.67,images/s5_seed1_w1.png
+zimage,s5,simple,,a photo of a sunflower,1,2.0,1.0,30,1024,1024,25.43,21.67,images/s5_seed1_w2.png
+zimage,s5,simple,,a photo of a sunflower,1,3.0,2.0,30,1024,1024,25.43,21.67,images/s5_seed1_w3.png
+zimage,s5,simple,,a photo of a sunflower,1,4.0,3.0,30,1024,1024,25.43,21.67,images/s5_seed1_w4.png
+zimage,s5,simple,,a photo of a sunflower,1,5.0,4.0,30,1024,1024,25.43,21.67,images/s5_seed1_w5.png
+zimage,s5,simple,,a photo of a sunflower,1,7.5,6.5,30,1024,1024,25.43,21.67,images/s5_seed1_w7.5.png
+zimage,s5,simple,,a photo of a sunflower,1,10.0,9.0,30,1024,1024,25.43,21.67,images/s5_seed1_w10.png
+zimage,s5,simple,,a photo of a sunflower,1,15.0,14.0,30,1024,1024,25.42,21.67,images/s5_seed1_w15.png
+zimage,s5,simple,,a photo of a sunflower,1,20.0,19.0,30,1024,1024,25.4,21.67,images/s5_seed1_w20.png
+zimage,s5,simple,,a photo of a sunflower,2,1.0,0.0,30,1024,1024,13.15,21.67,images/s5_seed2_w1.png
+zimage,s5,simple,,a photo of a sunflower,2,2.0,1.0,30,1024,1024,25.44,21.67,images/s5_seed2_w2.png
+zimage,s5,simple,,a photo of a sunflower,2,3.0,2.0,30,1024,1024,25.45,21.67,images/s5_seed2_w3.png
+zimage,s5,simple,,a photo of a sunflower,2,4.0,3.0,30,1024,1024,25.43,21.67,images/s5_seed2_w4.png
+zimage,s5,simple,,a photo of a sunflower,2,5.0,4.0,30,1024,1024,25.44,21.67,images/s5_seed2_w5.png
+zimage,s5,simple,,a photo of a sunflower,2,7.5,6.5,30,1024,1024,25.43,21.67,images/s5_seed2_w7.5.png
+zimage,s5,simple,,a photo of a sunflower,2,10.0,9.0,30,1024,1024,25.43,21.67,images/s5_seed2_w10.png
+zimage,s5,simple,,a photo of a sunflower,2,15.0,14.0,30,1024,1024,25.43,21.67,images/s5_seed2_w15.png
+zimage,s5,simple,,a photo of a sunflower,2,20.0,19.0,30,1024,1024,25.42,21.67,images/s5_seed2_w20.png
+zimage,s5,simple,,a photo of a sunflower,3,1.0,0.0,30,1024,1024,13.14,21.67,images/s5_seed3_w1.png
+zimage,s5,simple,,a photo of a sunflower,3,2.0,1.0,30,1024,1024,25.44,21.67,images/s5_seed3_w2.png
+zimage,s5,simple,,a photo of a sunflower,3,3.0,2.0,30,1024,1024,25.43,21.67,images/s5_seed3_w3.png
+zimage,s5,simple,,a photo of a sunflower,3,4.0,3.0,30,1024,1024,25.43,21.67,images/s5_seed3_w4.png
+zimage,s5,simple,,a photo of a sunflower,3,5.0,4.0,30,1024,1024,25.42,21.67,images/s5_seed3_w5.png
+zimage,s5,simple,,a photo of a sunflower,3,7.5,6.5,30,1024,1024,25.43,21.67,images/s5_seed3_w7.5.png
+zimage,s5,simple,,a photo of a sunflower,3,10.0,9.0,30,1024,1024,25.43,21.67,images/s5_seed3_w10.png
+zimage,s5,simple,,a photo of a sunflower,3,15.0,14.0,30,1024,1024,25.44,21.67,images/s5_seed3_w15.png
+zimage,s5,simple,,a photo of a sunflower,3,20.0,19.0,30,1024,1024,25.41,21.67,images/s5_seed3_w20.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,1.0,0.0,30,1024,1024,13.19,21.67,images/c1_seed0_w1.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,2.0,1.0,30,1024,1024,25.43,21.67,images/c1_seed0_w2.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,3.0,2.0,30,1024,1024,25.44,21.67,images/c1_seed0_w3.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,4.0,3.0,30,1024,1024,25.45,21.67,images/c1_seed0_w4.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,5.0,4.0,30,1024,1024,25.45,21.67,images/c1_seed0_w5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,7.5,6.5,30,1024,1024,25.45,21.67,images/c1_seed0_w7.5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,10.0,9.0,30,1024,1024,25.44,21.67,images/c1_seed0_w10.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,15.0,14.0,30,1024,1024,25.45,21.67,images/c1_seed0_w15.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,0,20.0,19.0,30,1024,1024,25.45,21.67,images/c1_seed0_w20.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,1.0,0.0,30,1024,1024,13.15,21.67,images/c1_seed1_w1.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,2.0,1.0,30,1024,1024,25.45,21.67,images/c1_seed1_w2.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,3.0,2.0,30,1024,1024,25.44,21.67,images/c1_seed1_w3.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,4.0,3.0,30,1024,1024,25.45,21.67,images/c1_seed1_w4.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,5.0,4.0,30,1024,1024,25.45,21.67,images/c1_seed1_w5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,7.5,6.5,30,1024,1024,25.45,21.67,images/c1_seed1_w7.5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,10.0,9.0,30,1024,1024,25.44,21.67,images/c1_seed1_w10.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,15.0,14.0,30,1024,1024,25.44,21.67,images/c1_seed1_w15.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,1,20.0,19.0,30,1024,1024,25.45,21.67,images/c1_seed1_w20.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,1.0,0.0,30,1024,1024,13.15,21.67,images/c1_seed2_w1.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,2.0,1.0,30,1024,1024,25.45,21.67,images/c1_seed2_w2.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,3.0,2.0,30,1024,1024,25.45,21.67,images/c1_seed2_w3.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,4.0,3.0,30,1024,1024,25.45,21.67,images/c1_seed2_w4.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,5.0,4.0,30,1024,1024,25.44,21.67,images/c1_seed2_w5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,7.5,6.5,30,1024,1024,25.45,21.67,images/c1_seed2_w7.5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,10.0,9.0,30,1024,1024,25.44,21.67,images/c1_seed2_w10.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,15.0,14.0,30,1024,1024,25.44,21.67,images/c1_seed2_w15.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,2,20.0,19.0,30,1024,1024,25.44,21.67,images/c1_seed2_w20.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,1.0,0.0,30,1024,1024,13.14,21.67,images/c1_seed3_w1.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,2.0,1.0,30,1024,1024,25.44,21.67,images/c1_seed3_w2.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,3.0,2.0,30,1024,1024,25.45,21.67,images/c1_seed3_w3.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,4.0,3.0,30,1024,1024,25.45,21.67,images/c1_seed3_w4.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,5.0,4.0,30,1024,1024,25.45,21.67,images/c1_seed3_w5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,7.5,6.5,30,1024,1024,25.46,21.67,images/c1_seed3_w7.5.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,10.0,9.0,30,1024,1024,25.45,21.67,images/c1_seed3_w10.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,15.0,14.0,30,1024,1024,25.46,21.67,images/c1_seed3_w15.png
+zimage,c1,complex,two objects,a photo of a giraffe and a toaster,3,20.0,19.0,30,1024,1024,25.44,21.67,images/c1_seed3_w20.png
+zimage,c2,complex,counting,a photo of four apples,0,1.0,0.0,30,1024,1024,13.19,21.67,images/c2_seed0_w1.png
+zimage,c2,complex,counting,a photo of four apples,0,2.0,1.0,30,1024,1024,25.43,21.67,images/c2_seed0_w2.png
+zimage,c2,complex,counting,a photo of four apples,0,3.0,2.0,30,1024,1024,25.44,21.67,images/c2_seed0_w3.png
+zimage,c2,complex,counting,a photo of four apples,0,4.0,3.0,30,1024,1024,25.44,21.67,images/c2_seed0_w4.png
+zimage,c2,complex,counting,a photo of four apples,0,5.0,4.0,30,1024,1024,25.43,21.67,images/c2_seed0_w5.png
+zimage,c2,complex,counting,a photo of four apples,0,7.5,6.5,30,1024,1024,25.43,21.67,images/c2_seed0_w7.5.png
+zimage,c2,complex,counting,a photo of four apples,0,10.0,9.0,30,1024,1024,25.44,21.67,images/c2_seed0_w10.png
+zimage,c2,complex,counting,a photo of four apples,0,15.0,14.0,30,1024,1024,25.43,21.67,images/c2_seed0_w15.png
+zimage,c2,complex,counting,a photo of four apples,0,20.0,19.0,30,1024,1024,25.44,21.67,images/c2_seed0_w20.png
+zimage,c2,complex,counting,a photo of four apples,1,1.0,0.0,30,1024,1024,13.15,21.67,images/c2_seed1_w1.png
+zimage,c2,complex,counting,a photo of four apples,1,2.0,1.0,30,1024,1024,25.44,21.67,images/c2_seed1_w2.png
+zimage,c2,complex,counting,a photo of four apples,1,3.0,2.0,30,1024,1024,25.44,21.67,images/c2_seed1_w3.png
+zimage,c2,complex,counting,a photo of four apples,1,4.0,3.0,30,1024,1024,25.43,21.67,images/c2_seed1_w4.png
+zimage,c2,complex,counting,a photo of four apples,1,5.0,4.0,30,1024,1024,25.44,21.67,images/c2_seed1_w5.png
+zimage,c2,complex,counting,a photo of four apples,1,7.5,6.5,30,1024,1024,25.44,21.67,images/c2_seed1_w7.5.png
+zimage,c2,complex,counting,a photo of four apples,1,10.0,9.0,30,1024,1024,25.44,21.67,images/c2_seed1_w10.png
+zimage,c2,complex,counting,a photo of four apples,1,15.0,14.0,30,1024,1024,25.44,21.67,images/c2_seed1_w15.png
+zimage,c2,complex,counting,a photo of four apples,1,20.0,19.0,30,1024,1024,25.42,21.67,images/c2_seed1_w20.png
+zimage,c2,complex,counting,a photo of four apples,2,1.0,0.0,30,1024,1024,13.14,21.67,images/c2_seed2_w1.png
+zimage,c2,complex,counting,a photo of four apples,2,2.0,1.0,30,1024,1024,25.44,21.67,images/c2_seed2_w2.png
+zimage,c2,complex,counting,a photo of four apples,2,3.0,2.0,30,1024,1024,25.44,21.67,images/c2_seed2_w3.png
+zimage,c2,complex,counting,a photo of four apples,2,4.0,3.0,30,1024,1024,25.44,21.67,images/c2_seed2_w4.png
+zimage,c2,complex,counting,a photo of four apples,2,5.0,4.0,30,1024,1024,25.44,21.67,images/c2_seed2_w5.png
+zimage,c2,complex,counting,a photo of four apples,2,7.5,6.5,30,1024,1024,25.44,21.67,images/c2_seed2_w7.5.png
+zimage,c2,complex,counting,a photo of four apples,2,10.0,9.0,30,1024,1024,25.44,21.67,images/c2_seed2_w10.png
+zimage,c2,complex,counting,a photo of four apples,2,15.0,14.0,30,1024,1024,25.44,21.67,images/c2_seed2_w15.png
+zimage,c2,complex,counting,a photo of four apples,2,20.0,19.0,30,1024,1024,25.43,21.67,images/c2_seed2_w20.png
+zimage,c2,complex,counting,a photo of four apples,3,1.0,0.0,30,1024,1024,13.15,21.67,images/c2_seed3_w1.png
+zimage,c2,complex,counting,a photo of four apples,3,2.0,1.0,30,1024,1024,25.44,21.67,images/c2_seed3_w2.png
+zimage,c2,complex,counting,a photo of four apples,3,3.0,2.0,30,1024,1024,25.44,21.67,images/c2_seed3_w3.png
+zimage,c2,complex,counting,a photo of four apples,3,4.0,3.0,30,1024,1024,25.44,21.67,images/c2_seed3_w4.png
+zimage,c2,complex,counting,a photo of four apples,3,5.0,4.0,30,1024,1024,25.44,21.67,images/c2_seed3_w5.png
+zimage,c2,complex,counting,a photo of four apples,3,7.5,6.5,30,1024,1024,25.44,21.67,images/c2_seed3_w7.5.png
+zimage,c2,complex,counting,a photo of four apples,3,10.0,9.0,30,1024,1024,25.43,21.67,images/c2_seed3_w10.png
+zimage,c2,complex,counting,a photo of four apples,3,15.0,14.0,30,1024,1024,25.44,21.67,images/c2_seed3_w15.png
+zimage,c2,complex,counting,a photo of four apples,3,20.0,19.0,30,1024,1024,25.44,21.67,images/c2_seed3_w20.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,1.0,0.0,30,1024,1024,13.18,21.67,images/c3_seed0_w1.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,2.0,1.0,30,1024,1024,25.43,21.67,images/c3_seed0_w2.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,3.0,2.0,30,1024,1024,25.43,21.67,images/c3_seed0_w3.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,4.0,3.0,30,1024,1024,25.44,21.67,images/c3_seed0_w4.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,5.0,4.0,30,1024,1024,25.44,21.67,images/c3_seed0_w5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,7.5,6.5,30,1024,1024,25.45,21.67,images/c3_seed0_w7.5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,10.0,9.0,30,1024,1024,25.45,21.67,images/c3_seed0_w10.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,15.0,14.0,30,1024,1024,25.44,21.67,images/c3_seed0_w15.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,0,20.0,19.0,30,1024,1024,25.43,21.67,images/c3_seed0_w20.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,1.0,0.0,30,1024,1024,13.15,21.67,images/c3_seed1_w1.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,2.0,1.0,30,1024,1024,25.45,21.67,images/c3_seed1_w2.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,3.0,2.0,30,1024,1024,25.45,21.67,images/c3_seed1_w3.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,4.0,3.0,30,1024,1024,25.45,21.67,images/c3_seed1_w4.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,5.0,4.0,30,1024,1024,25.45,21.67,images/c3_seed1_w5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,7.5,6.5,30,1024,1024,25.44,21.67,images/c3_seed1_w7.5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,10.0,9.0,30,1024,1024,25.43,21.67,images/c3_seed1_w10.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,15.0,14.0,30,1024,1024,25.44,21.67,images/c3_seed1_w15.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,1,20.0,19.0,30,1024,1024,25.44,21.67,images/c3_seed1_w20.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,1.0,0.0,30,1024,1024,13.14,21.67,images/c3_seed2_w1.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,2.0,1.0,30,1024,1024,25.44,21.67,images/c3_seed2_w2.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,3.0,2.0,30,1024,1024,25.44,21.67,images/c3_seed2_w3.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,4.0,3.0,30,1024,1024,25.44,21.67,images/c3_seed2_w4.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,5.0,4.0,30,1024,1024,25.44,21.67,images/c3_seed2_w5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,7.5,6.5,30,1024,1024,25.45,21.67,images/c3_seed2_w7.5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,10.0,9.0,30,1024,1024,25.44,21.67,images/c3_seed2_w10.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,15.0,14.0,30,1024,1024,25.44,21.67,images/c3_seed2_w15.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,2,20.0,19.0,30,1024,1024,25.43,21.67,images/c3_seed2_w20.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,1.0,0.0,30,1024,1024,13.14,21.67,images/c3_seed3_w1.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,2.0,1.0,30,1024,1024,25.45,21.67,images/c3_seed3_w2.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,3.0,2.0,30,1024,1024,25.44,21.67,images/c3_seed3_w3.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,4.0,3.0,30,1024,1024,25.44,21.67,images/c3_seed3_w4.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,5.0,4.0,30,1024,1024,25.44,21.67,images/c3_seed3_w5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,7.5,6.5,30,1024,1024,25.44,21.67,images/c3_seed3_w7.5.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,10.0,9.0,30,1024,1024,25.44,21.67,images/c3_seed3_w10.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,15.0,14.0,30,1024,1024,25.44,21.67,images/c3_seed3_w15.png
+zimage,c3,complex,colour binding,a photo of a blue backpack and a yellow umbrella,3,20.0,19.0,30,1024,1024,25.42,21.67,images/c3_seed3_w20.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,1.0,0.0,30,1024,1024,13.19,21.67,images/c4_seed0_w1.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,2.0,1.0,30,1024,1024,25.42,21.67,images/c4_seed0_w2.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,3.0,2.0,30,1024,1024,25.43,21.67,images/c4_seed0_w3.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,4.0,3.0,30,1024,1024,25.45,21.67,images/c4_seed0_w4.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,5.0,4.0,30,1024,1024,25.44,21.67,images/c4_seed0_w5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,7.5,6.5,30,1024,1024,25.44,21.67,images/c4_seed0_w7.5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,10.0,9.0,30,1024,1024,25.43,21.67,images/c4_seed0_w10.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,15.0,14.0,30,1024,1024,25.43,21.67,images/c4_seed0_w15.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,0,20.0,19.0,30,1024,1024,25.43,21.67,images/c4_seed0_w20.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,1.0,0.0,30,1024,1024,13.14,21.67,images/c4_seed1_w1.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,2.0,1.0,30,1024,1024,25.45,21.67,images/c4_seed1_w2.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,3.0,2.0,30,1024,1024,25.45,21.67,images/c4_seed1_w3.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,4.0,3.0,30,1024,1024,25.45,21.67,images/c4_seed1_w4.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,5.0,4.0,30,1024,1024,25.45,21.67,images/c4_seed1_w5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,7.5,6.5,30,1024,1024,25.45,21.67,images/c4_seed1_w7.5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,10.0,9.0,30,1024,1024,25.44,21.67,images/c4_seed1_w10.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,15.0,14.0,30,1024,1024,25.44,21.67,images/c4_seed1_w15.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,1,20.0,19.0,30,1024,1024,25.43,21.67,images/c4_seed1_w20.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,1.0,0.0,30,1024,1024,13.14,21.67,images/c4_seed2_w1.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,2.0,1.0,30,1024,1024,25.44,21.67,images/c4_seed2_w2.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,3.0,2.0,30,1024,1024,25.44,21.67,images/c4_seed2_w3.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,4.0,3.0,30,1024,1024,25.44,21.67,images/c4_seed2_w4.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,5.0,4.0,30,1024,1024,25.44,21.67,images/c4_seed2_w5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,7.5,6.5,30,1024,1024,25.43,21.67,images/c4_seed2_w7.5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,10.0,9.0,30,1024,1024,25.44,21.67,images/c4_seed2_w10.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,15.0,14.0,30,1024,1024,25.43,21.67,images/c4_seed2_w15.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,2,20.0,19.0,30,1024,1024,25.43,21.67,images/c4_seed2_w20.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,1.0,0.0,30,1024,1024,13.15,21.67,images/c4_seed3_w1.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,2.0,1.0,30,1024,1024,25.45,21.67,images/c4_seed3_w2.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,3.0,2.0,30,1024,1024,25.44,21.67,images/c4_seed3_w3.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,4.0,3.0,30,1024,1024,25.44,21.67,images/c4_seed3_w4.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,5.0,4.0,30,1024,1024,25.43,21.67,images/c4_seed3_w5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,7.5,6.5,30,1024,1024,25.44,21.67,images/c4_seed3_w7.5.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,10.0,9.0,30,1024,1024,25.44,21.67,images/c4_seed3_w10.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,15.0,14.0,30,1024,1024,25.43,21.67,images/c4_seed3_w15.png
+zimage,c4,complex,spatial relation,a photo of a cup to the left of a laptop,3,20.0,19.0,30,1024,1024,25.44,21.67,images/c4_seed3_w20.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,1.0,0.0,30,1024,1024,13.19,21.67,images/c5_seed0_w1.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,2.0,1.0,30,1024,1024,25.44,21.67,images/c5_seed0_w2.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,3.0,2.0,30,1024,1024,25.45,21.67,images/c5_seed0_w3.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,4.0,3.0,30,1024,1024,25.45,21.67,images/c5_seed0_w4.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,5.0,4.0,30,1024,1024,25.45,21.67,images/c5_seed0_w5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,7.5,6.5,30,1024,1024,25.46,21.67,images/c5_seed0_w7.5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,10.0,9.0,30,1024,1024,25.47,21.67,images/c5_seed0_w10.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,15.0,14.0,30,1024,1024,25.46,21.67,images/c5_seed0_w15.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",0,20.0,19.0,30,1024,1024,25.45,21.67,images/c5_seed0_w20.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,1.0,0.0,30,1024,1024,13.15,21.67,images/c5_seed1_w1.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,2.0,1.0,30,1024,1024,25.46,21.67,images/c5_seed1_w2.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,3.0,2.0,30,1024,1024,25.46,21.67,images/c5_seed1_w3.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,4.0,3.0,30,1024,1024,25.46,21.67,images/c5_seed1_w4.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,5.0,4.0,30,1024,1024,25.47,21.67,images/c5_seed1_w5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,7.5,6.5,30,1024,1024,25.45,21.67,images/c5_seed1_w7.5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,10.0,9.0,30,1024,1024,25.45,21.67,images/c5_seed1_w10.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,15.0,14.0,30,1024,1024,25.45,21.67,images/c5_seed1_w15.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",1,20.0,19.0,30,1024,1024,25.46,21.67,images/c5_seed1_w20.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,1.0,0.0,30,1024,1024,13.15,21.67,images/c5_seed2_w1.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,2.0,1.0,30,1024,1024,25.46,21.67,images/c5_seed2_w2.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,3.0,2.0,30,1024,1024,25.46,21.67,images/c5_seed2_w3.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,4.0,3.0,30,1024,1024,25.46,21.67,images/c5_seed2_w4.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,5.0,4.0,30,1024,1024,25.45,21.67,images/c5_seed2_w5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,7.5,6.5,30,1024,1024,25.45,21.67,images/c5_seed2_w7.5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,10.0,9.0,30,1024,1024,25.45,21.67,images/c5_seed2_w10.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,15.0,14.0,30,1024,1024,25.45,21.67,images/c5_seed2_w15.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",2,20.0,19.0,30,1024,1024,25.45,21.67,images/c5_seed2_w20.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,1.0,0.0,30,1024,1024,13.15,21.67,images/c5_seed3_w1.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,2.0,1.0,30,1024,1024,25.46,21.67,images/c5_seed3_w2.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,3.0,2.0,30,1024,1024,25.46,21.67,images/c5_seed3_w3.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,4.0,3.0,30,1024,1024,25.45,21.67,images/c5_seed3_w4.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,5.0,4.0,30,1024,1024,25.45,21.67,images/c5_seed3_w5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,7.5,6.5,30,1024,1024,25.45,21.67,images/c5_seed3_w7.5.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,10.0,9.0,30,1024,1024,25.45,21.67,images/c5_seed3_w10.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,15.0,14.0,30,1024,1024,25.44,21.67,images/c5_seed3_w15.png
+zimage,c5,complex,text rendering,"a photo of a sign that says ""HELLO""",3,20.0,19.0,30,1024,1024,25.44,21.67,images/c5_seed3_w20.png
