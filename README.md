@@ -36,15 +36,16 @@ Per model: 10 prompts × 9 scales × 4 seeds = 360 images.
 
 | Task | Status | Owner |
 |---|---|---|
-| Cluster setup + generation code | done, covered by tests; not yet run in full on the cluster | |
+| Cluster setup + generation code | done, covered by tests | |
 | Prompts | done, frozen | |
-| Generate images | **next step**: the full runs, from one cluster account | Rafael |
-| Scoring (`score.py`, `jobs/score.job`) | written and tested; runs after the full runs | Rafael |
-| Manual checks (correctness, quality rating) | rating tool written and tested (`rate.py`); the rating comes after the scoring | all |
-| Analysis + plots (`analyze.py`) | written and tested with practice data; runs when the scores and ratings exist | |
+| Generate images | done: 360 images per model, on the `results` branch | Rafael |
+| Scoring (`score.py`, `jobs/score.job`) | done: `scores.csv` and `diversity.csv` per model, on the `results` branch | Rafael |
+| Manual checks (correctness, quality rating) | **next step**: everyone rates with `rate.py` | all |
+| Analysis + plots (`analyze.py`) | written and tested with practice data; runs when the ratings exist | |
 | Report | outline in `report/main.tex`; text to do | all |
 
-The next step is steps 1 to 8 of [`jobs/README.md`](jobs/README.md).
+The next step is the rating: see [Rating the images by eye](#rating-the-images-by-eye). To get the
+images, see [Looking at the images](jobs/README.md#looking-at-the-images).
 
 ## Running
 
