@@ -1,5 +1,5 @@
-% Report for the ML4CV exam project, topic 4. This file is an OUTLINE: every list below says what
-% the section must contain. Replace each list with text.
+% Report for the ML4CV exam project, topic 4. Introduction, Methods and the experimental setup are
+% written. Every list that is left says what that section must contain: replace it with text.
 %
 % Rules from the course (project description):
 %   - at most 6 pages, with figures and tables; references and appendix do not count
@@ -48,53 +48,88 @@ Write this last, in 4 to 6 sentences: the question, what we did, the main result
 
 \section{Introduction}
 \label{sec:intro}
-\begin{itemize}
-  \item Text-to-image diffusion models and why the prompt alone steers them weakly \cite{rombach2022ldm}.
-  \item Classifier-free guidance \cite{ho2022cfg}: one number, the guidance scale $w$, sets how hard the image is pushed towards the prompt.
-  \item The known trade-off: better match to the prompt against less variety and, at high $w$, worse pictures.
-  \item Our three questions: (1) how do alignment, diversity and quality change with $w$; (2) is there a best $w$, and is it the same for an older and a newer model; (3) does guidance fix hard prompts?
-  \item What we did, in two sentences.
-\end{itemize}
+
+Text-to-image diffusion models make an image by starting from random noise and removing it step by step, guided by a text prompt. With the prompt as the only help, such a model often makes images of low quality that follow the prompt only loosely. Classifier-free guidance (CFG) is the standard fix, used for example by Imagen and Stable Diffusion. At every step, the model makes one prediction with the prompt and one without it, and moves the image further in the direction of the prompt. One number, the guidance scale $w$, sets how far~\cite{ho2022cfg}.
+
+In practice, $w$ is often set by habit, for example to 7.5, the default for Stable Diffusion in the Diffusers library. Its effect is known in broad terms: a larger $w$ gives images that match the prompt better but are less varied, and a very large $w$ gives oversaturated, unnatural images~\cite{ho2022cfg,saharia2022imagen}.
+
+It is less clear whether this trade-off is the same for newer models, and whether more guidance helps with prompts that models often get wrong, such as counting objects or placing them. We ask three questions:
+\begin{enumerate}
+  \item How do prompt alignment, diversity and image quality change with $w$?
+  \item Is there a best $w$, and is it the same for an older U-Net model and a recent transformer model?
+  \item Does stronger guidance fix hard prompts, such as counting, spatial relations or text?
+\end{enumerate}
+
+To answer them, we generate 720 images with Stable Diffusion~1.5 and Z-Image: 10 prompts, 9 guidance scales from 1 to 20, and 4 seeds, with everything except $w$ kept fixed. We measure alignment with CLIPScore, diversity across seeds, and colour statistics, and we rate image quality and prompt correctness by eye in a blind test.
 
 
 \section{Methods}
 \label{sec:methods}
 
 \subsection{Classifier-free guidance}
-\begin{itemize}
-  \item Training: the prompt is sometimes dropped, so one network gives a prediction with and without the prompt.
-  \item Sampling: the two predictions are combined at every step,
-  \begin{equation}
-    \tilde{\epsilon} = \epsilon_{\varnothing} + w \, (\epsilon_{c} - \epsilon_{\varnothing}) ,
-    \label{eq:cfg}
-  \end{equation}
-  so $w = 1$ is the model without guidance; this is the $w$ of \cite{saharia2022imagen}. Say which convention each library uses (Z-Image takes $w - 1$).
-\end{itemize}
+A diffusion model is trained to predict the noise in a noisy image, given the prompt. For CFG, the prompt is replaced by an empty prompt $\varnothing$ in a small share of the training examples, so the same network can predict both with the prompt $c$ and without it. During sampling, it does both at every step and combines the two predictions~\cite{ho2022cfg}:
+\begin{equation}
+  \tilde{\epsilon} = \epsilon_{\varnothing} + w \, (\epsilon_{c} - \epsilon_{\varnothing}) .
+  \label{eq:cfg}
+\end{equation}
+Here $\epsilon_c$ and $\epsilon_{\varnothing}$ are the predictions with and without the prompt. With $w = 1$ the result is $\epsilon_c$, so $w = 1$ means no guidance. With $w > 1$ the step goes beyond the conditional prediction, further away from the unconditional one. The price is a second network evaluation at every step. For Z-Image the network predicts a velocity instead of noise (Section~\ref{sec:models}); the rule is the same.
+
+We use this form of $w$ for both models. Ho and Salimans and the Z-Image pipeline write the same rule with the scale $w - 1$, so we give Z-Image the value $w - 1$. The unconditional prediction always uses the empty prompt; we use no negative prompt.
 
 \subsection{Models}
-\begin{itemize}
-  \item Stable Diffusion 1.5 \cite{sd15card}: latent diffusion with a U-Net \cite{rombach2022ldm}, DDIM sampler \cite{song2021ddim}, 30 steps, $512 \times 512$.
-  \item Z-Image (base) \cite{zimage2025,zimagecard}: transformer trained with flow matching \cite{lipman2023flow}, 30 steps, $1024 \times 1024$. Why this model, and why not a distilled one.
-\end{itemize}
+\label{sec:models}
+We compare two open models that differ in age, size and design. They also differ in training data, text encoder and resolution, so we compare the two models as a whole, not only their network types.
+
+Stable Diffusion~1.5 is a latent diffusion model from 2022. An autoencoder compresses a $512 \times 512$ image into a $64 \times 64 \times 4$ latent, and a U-Net predicts the noise in this latent. The prompt enters through cross-attention from a frozen CLIP ViT-L/14 text encoder. The model was fine-tuned with 10\,\% of the prompts dropped, for CFG. We sample with DDIM without added noise ($\eta = 0$), in 30 steps~\cite{sd15card,song2021ddim}.
+
+Z-Image is a 6B-parameter diffusion transformer from 2025. Its text tokens and image tokens form one sequence that passes through the same transformer blocks (``single stream''), and its text encoder is a Qwen3 language model. It is a flow-matching model: the network predicts a velocity that moves the sample from noise towards an image, and the pipeline follows this velocity with an Euler solver. We use 30 steps, inside the recommended range of 28 to 50, at $1024 \times 1024$. We use the undistilled base model on purpose: the distilled Z-Image-Turbo is made to work in 8 steps without CFG, so it cannot show the effect of $w$~\cite{zimage2025,zimagecard}.
 
 \subsection{Measures}
-\begin{itemize}
-  \item Alignment: CLIPScore \cite{hessel2021clipscore} with CLIP ViT-B/32 \cite{radford2021clip}.
-  \item Diversity: mean pairwise distance between the seeds' images in CLIP image space.
-  \item Colour saturation and contrast of each image.
-  \item Blind rating by the three authors: quality from 1 to 5, and for the complex prompts a yes or no to one fixed question. All three rate the same 360 images: seeds 0 and 1 of every prompt, scale and model (fixed at the start of the rating, to halve the work). Describe the procedure (random order, scale hidden).
-\end{itemize}
+We measure how well an image matches its prompt with CLIPScore: 2.5 times the cosine similarity between the CLIP embeddings of the image and of the prompt, with negative values set to 0. To check that the measure works, we compare the similarity of each image to its own prompt with its similarity to the other nine prompts. CLIP is weak at counting and at spatial relations, and it does not measure image quality, so we also check correctness and quality by eye. We compute CLIPScore with CLIP ViT-B/32, which is not the CLIP model inside Stable Diffusion~1.5~\cite{radford2021clip,hessel2021clipscore}.
+
+To measure diversity, we compute the mean cosine distance ($1 - \cos$) between the CLIP image embeddings of the four seeds (six pairs), for each model, prompt and scale. A value of 0 means that CLIP sees the same image four times.
+
+To measure the oversaturation that strong guidance causes, we take the mean colour saturation (the S channel of HSV) and the contrast (the standard deviation of the brightness) of each image, both between 0 and 1.
+
+Finally, the three authors rate the same 360 images by eye: seeds 0 and 1 of every prompt, scale and model. We chose this half at the start of the rating, to halve the work. A small local web page shows one image at a time on a grey background, in a random order that is different for each rater and mixes both models, all scales and both seeds. It never shows the model, the scale or the seed. For every image, the rater first gives a quality score from 1 (broken: heavy distortion, burned colours or noise) to 5 (clean: no visible defects), without seeing the prompt. For a complex prompt, the page then shows the prompt and one strict yes/no question about its challenge, for example ``Is the number of objects exactly the number in the prompt?''. We report how well the raters agree: the mean absolute difference of their quality scores, the rank correlation of these scores, and the share of equal yes/no answers.
+
+\subsection{Analysis}
+For every measure, we first average over the seeds (and the raters) of one prompt, and then over the prompts, so every prompt has the same weight. Error bands show the standard error over the prompts. Two rules were fixed before any image was generated. The best scale for alignment is the smallest $w$ that reaches 95\,\% of the rise of the mean CLIPScore from $w = 1$ to its highest value. The best scale for quality is the $w$ with the highest mean rating.
 
 
 \section{Experiments}
 \label{sec:experiments}
 
 \subsection{Setup}
-\begin{itemize}
-  \item Prompts: 5 simple and 5 complex, with the rule that separates them; the categories follow GenEval \cite{ghosh2023geneval}. One table.
-  \item Scales $w \in \{1, 2, 3, 4, 5, 7.5, 10, 15, 20\}$, 4 seeds, so 360 images per model. Everything except $w$ is fixed; the same seed gives the same starting noise.
-  \item Hardware, library versions \cite{diffusers,wolf2020transformers}, run time.
-\end{itemize}
+We use 5 simple and 5 complex prompts (Table~\ref{tab:prompts}). A simple prompt names one object, with no attribute, relation or text. A complex prompt adds exactly one skill that text-to-image models often get wrong. All prompts have the form ``a photo of \ldots'', and four of the five skills are tasks of GenEval~\cite{ghosh2023geneval}.
+
+\begin{table}[t]
+\caption{The ten prompts}
+\label{tab:prompts}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ID & Prompt: ``a photo of \ldots'' & Challenge \\
+\midrule
+s1 & a dog & -- \\
+s2 & a bowl of ramen & -- \\
+s3 & a sailboat & -- \\
+s4 & a lighthouse & -- \\
+s5 & a sunflower & -- \\
+\midrule
+c1 & a giraffe and a toaster & two objects \\
+c2 & four apples & counting \\
+c3 & a blue backpack and a yellow umbrella & colour binding \\
+c4 & a cup to the left of a laptop & spatial relation \\
+c5 & a sign that says ``HELLO'' & text rendering \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both models use the same guidance scales: $w = 1$, 2, 3, 4, 5, 7.5, 10, 15 and 20. Here $w = 1$ is no guidance, 7.5 is the usual value for Stable Diffusion~1.5, the Z-Image card recommends 4 to 6 in our form of $w$, and 15 and 20 are far beyond normal use. For every prompt and scale, we use the seeds 0 to 3. The starting noise is drawn on the CPU from the seed, so one seed gives the same starting noise at every scale and on every GPU, and the images of one seed differ only through $w$. Everything else is fixed: the steps, the resolution, the sampler and the empty negative prompt. This gives $10 \times 9 \times 4 = 360$ images per model.
+
+We generate all images on one NVIDIA A100 GPU (40\,GB) of the ITU HPC cluster, with Stable Diffusion~1.5 in float16 and Z-Image in bfloat16. We turn off the safety checker of Stable Diffusion~1.5, which can black out harmless images. Generating the images took 6 minutes for Stable Diffusion~1.5 and 2.4 hours for Z-Image. Every image file stores the settings that made it, and the code is public.\footnote{\url{https://github.com/marekjoukl/ml4cv-cfg-project}} We use PyTorch 2.14.1, Diffusers 0.43.0 and Transformers 5.23.0~\cite{diffusers,wolf2020transformers}.
 
 \subsection{Results}
 \begin{itemize}
