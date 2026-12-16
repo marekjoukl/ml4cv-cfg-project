@@ -82,7 +82,7 @@ Write this last, in 4 to 6 sentences: the question, what we did, the main result
   \item Alignment: CLIPScore \cite{hessel2021clipscore} with CLIP ViT-B/32 \cite{radford2021clip}.
   \item Diversity: mean pairwise distance between the seeds' images in CLIP image space.
   \item Colour saturation and contrast of each image.
-  \item Blind rating by the three authors: quality from 1 to 5, and for the complex prompts a yes or no to one fixed question. Describe the procedure (random order, scale hidden).
+  \item Blind rating by the three authors: quality from 1 to 5, and for the complex prompts a yes or no to one fixed question. All three rate the same 360 images: seeds 0 and 1 of every prompt, scale and model (fixed at the start of the rating, to halve the work). Describe the procedure (random order, scale hidden).
 \end{itemize}
 
 
@@ -111,7 +111,7 @@ Write this last, in 4 to 6 sentences: the question, what we did, the main result
 \begin{itemize}
   \item What we expected and what we saw. Where is the turning point, and is it the same for both models?
   \item What guidance fixes and what it does not (counting, position, text).
-  \item Limits: one prompt for each kind of complex prompt, 4 seeds, CLIP is weak on counting and position, the two models differ in more than their network, the raters are the authors.
+  \item Limits: one prompt for each kind of complex prompt, 4 seeds (2 of them rated by eye), CLIP is weak on counting and position, the two models differ in more than their network, the raters are the authors.
   \item Cost: with guidance, every step needs two predictions. Measured on the A100: Z-Image 13~s per image at $w = 1$ against 25~s at $w > 1$; SD~1.5 0.91~s against 0.94~s, probably because diffusers runs the two predictions as one batch of two and the small U-Net leaves the GPU partly idle.
 \end{itemize}
 

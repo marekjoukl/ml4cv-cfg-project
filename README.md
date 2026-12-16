@@ -73,9 +73,10 @@ see `jobs/push_results.sh`.
 
 ## Rating the images by eye
 
-After the images are scored, each of us rates every image of both models once (720 images,
-about one hour). You can stop at any time and continue later. You need only Python 3, no
-packages.
+After the images are scored, each of us rates the same 360 images once: seeds 0 and 1 of every
+prompt, scale and model (about 30 minutes). We chose this half on 16 Dec at the start of the
+rating, to halve the work; no earlier rating is kept. The automatic measures still use all four
+seeds. You can stop at any time and continue later. You need only Python 3, no packages.
 
     git clone -b results --single-branch https://github.com/marekjoukl/ml4cv-cfg-project.git results   # once, in the repo root
     git -C results pull                 # later: get the newest results
@@ -87,7 +88,7 @@ back one picture. Every rating is saved at once in `ratings/<name>.csv`. Commit 
 you are done.
 
 - **Blind:** the page shows one picture at a time, in a random order that mixes both models,
-  all scales and all seeds. It never shows the scale, the seed, the model or the file name. For
+  all scales and both rated seeds. It never shows the scale, the seed, the model or the file name. For
   a simple prompt it does not show the prompt either. Each rater gets a different order.
 - **Same conditions:** all pictures have the same size on the screen, on a neutral grey
   background. Rate alone, and do not discuss single pictures before all three of us are done.
@@ -109,7 +110,7 @@ When the scores exist (and, for the rating figures, the ratings):
 It writes `summary_by_scale.csv` (the numbers behind every figure), `sweet_spots.csv`, the
 figures as PDF and PNG, two image grids per model, and `agreement.json` (how well the raters
 agree). It runs in seconds, so run it again whenever a new ratings file arrives. Only raters
-who rated every image are used; the others are named and left out.
+who rated every image of seeds 0 and 1 are used; the others are named and left out.
 
 Three rules were fixed before any result existed, so that we cannot choose them to fit:
 

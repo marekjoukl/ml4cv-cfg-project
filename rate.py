@@ -2,15 +2,16 @@
 
     python rate.py --name marek        # opens the rating page in your browser; stop with Ctrl+C
 
-Every group member rates every scored image of both models once:
+Every group member rates the same images once: seeds 0 and 1 of every prompt, scale and model
+(RATED_SEEDS below), so 360 of the 720 scored images:
     quality   1 = broken, 2 = poor, 3 = acceptable, 4 = good, 5 = clean; for every image
     correct   yes or no, only for the complex prompts: does the image show what the prompt says?
               (QUESTIONS below has the exact question for each kind of complex prompt)
 
 The rating is blind. The page shows one image at a time, in a random order that mixes both models,
-all scales and all seeds. It never shows the scale, the seed, the model or the file name, and for
-a simple prompt it does not show the prompt either. Every rater gets a different order. The order
-is fixed by the rater's name, so a rater can stop at any time and continue later.
+all scales and both rated seeds. It never shows the scale, the seed, the model or the file name,
+and for a simple prompt it does not show the prompt either. Every rater gets a different order.
+The order is fixed by the rater's name, so a rater can stop at any time and continue later.
 
 Input:   results/<model>/scores.csv and the images (score.py writes scores.csv only for a complete run)
 Output:  ratings/<name>.csv, one row per image, written after every rating
@@ -28,6 +29,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 MODELS = ["sd15", "zimage"]
+
+# The seeds whose images the group rates: seeds 0 and 1 of every prompt, scale and model, so 360 of
+# the 720 scored images. Fixed on 16 Dec 2026 at the start of the rating, to halve the work; no
+# earlier rating is kept. The seeds are random noise, so any two are as good as any other two.
+# score.py still uses all four seeds, and analyze.py takes this list from here.
+RATED_SEEDS = (0, 1)
 
 # The yes/no question for a complex prompt, by the "challenge" column of prompts.csv.
 QUESTIONS = {
@@ -50,7 +57,7 @@ def clean_name(text):
 
 
 def load_items(results, models):
-    """Every scored image of the models, from results/<model>/scores.csv."""
+    """The images that the group rates (RATED_SEEDS of every model), from results/<model>/scores.csv."""
     items = []
     for model in models:
         scores = Path(results) / model / "scores.csv"
@@ -58,6 +65,8 @@ def load_items(results, models):
             raise SystemExit(f"{scores} is missing. Rate only complete, scored runs: run score.py for {model} first.")
         with open(scores, newline="") as f:
             for row in csv.DictReader(f):
+                if int(row["seed"]) not in RATED_SEEDS:
+                    continue
                 path = Path(results) / model / row["file"]
                 if not path.exists():
                     raise SystemExit(f"{path} is missing, but {scores} lists it.")

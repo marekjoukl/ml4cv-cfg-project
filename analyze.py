@@ -15,7 +15,9 @@ Writes  figures/summary_by_scale.csv       the numbers behind the figures: one r
 
 How an average is made: first per prompt (over its seeds, and over the raters), then over the
 prompts. So every prompt has the same weight. The band in the figures is the standard error of
-that last average. Only raters who rated every image are used; the others are named and left out.
+that last average. The ratings cover seeds 0 and 1 only (RATED_SEEDS in rate.py); the scores cover
+all four seeds. Only raters who rated every image of seeds 0 and 1 are used; the others are named
+and left out.
 
 Rules that were fixed before the results existed:
   - sweet spot of alignment: the smallest scale that reaches 95 % of the rise of the mean CLIPScore
@@ -36,6 +38,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import PercentFormatter
 from PIL import Image
+
+from rate import RATED_SEEDS                     # the seeds whose images the group rates
 
 MODELS = ["sd15", "zimage"]
 NAMES = {"sd15": "Stable Diffusion 1.5", "zimage": "Z-Image"}
@@ -75,17 +79,20 @@ def load_scores(results, models):
 
 
 def load_ratings(folder, scores):
-    """The ratings of every rater who rated all images, with the prompt and scale of each image.
+    """The ratings of every rater who rated all images of RATED_SEEDS, with the prompt and scale of each image.
 
     Returns the table and a list of (name, number of ratings) for the raters who are not finished.
     """
-    expected = set(zip(scores["model"], scores["file"]))
+    rated_set = scores[scores["seed"].isin(RATED_SEEDS)]
+    expected = set(zip(rated_set["model"], rated_set["file"]))
     tables, skipped = [], []
     for path in sorted(Path(folder).glob("*.csv")):
         table = pd.read_csv(path, keep_default_na=False)
         rated = list(zip(table["model"], table["file"]))
         if len(set(rated)) != len(rated) or not set(rated) <= expected:
-            raise SystemExit(f"{path} has a rating for an image that was not scored, or two ratings for one image.")
+            seeds = " and ".join(str(seed) for seed in RATED_SEEDS)
+            raise SystemExit(f"{path} has a rating for an image that is not one of the scored images of seeds {seeds}, "
+                             f"or two ratings for one image.")
         if set(rated) == expected:
             tables.append(table[["rater", "model", "file", "quality", "correct"]])
         else:

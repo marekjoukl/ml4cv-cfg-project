@@ -165,6 +165,39 @@ def test_ratings_of_all_complete_raters_are_used(tmp_path):
     assert skipped == []
 
 
+def with_unrated_seeds(scores):
+    """The scores as in the real run, which has 4 seeds: seeds 2 and 3 are scored but not rated."""
+    more = []
+    for seed in (2, 3):
+        rows = scores[scores["seed"] == 0].copy()
+        rows["seed"] = seed
+        rows["file"] = rows["file"].str.replace("_seed0_", f"_seed{seed}_")
+        more.append(rows)
+    return pd.concat([scores, *more], ignore_index=True)
+
+
+def test_a_rater_who_rated_seeds_0_and_1_of_every_image_is_complete(tmp_path):
+    scores = with_unrated_seeds(analyze.load_scores(make_results(tmp_path), ["sd15", "zimage"]))
+
+    ratings, skipped = analyze.load_ratings(anna_and_ben(tmp_path), scores)
+
+    assert sorted(ratings["rater"].unique()) == ["anna", "ben"]
+    assert len(ratings) == 2 * 16                              # 2 raters x 16 images of seeds 0 and 1
+    assert skipped == []
+
+
+def test_a_rating_for_a_seed_that_is_not_rated_stops_the_analysis(tmp_path):
+    scores = with_unrated_seeds(analyze.load_scores(make_results(tmp_path), ["sd15", "zimage"]))
+    folder = anna_and_ben(tmp_path)
+    path = folder / "anna.csv"
+    path.write_text(path.read_text().replace("images/s1_seed0_w1.png", "images/s1_seed2_w1.png"))
+
+    with pytest.raises(SystemExit) as stop:
+        analyze.load_ratings(folder, scores)
+
+    assert "anna.csv" in str(stop.value) and "seeds 0 and 1" in str(stop.value)
+
+
 def test_a_rater_who_is_not_finished_is_left_out_and_named(tmp_path):
     scores = analyze.load_scores(make_results(tmp_path), ["sd15", "zimage"])
     anna_and_ben(tmp_path)

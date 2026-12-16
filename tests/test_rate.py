@@ -19,16 +19,17 @@ import rate
 SCORE_FIELDS = ["model", "prompt_id", "category", "challenge", "prompt", "seed", "w",
                 "clip_similarity", "clip_score", "clip_similarity_other", "saturation", "contrast", "file"]
 PROMPTS = [("s1", "simple", "", "a photo of a dog"), ("c2", "complex", "counting", "a photo of four apples")]
+SEEDS = (0, 1, 2, 3)                                          # as in the real run; only seeds 0 and 1 are rated
 
 
 def make_results(tmp_path, models=("sd15", "zimage")):
-    """results/<model>/scores.csv and the image files: 2 prompts x 2 seeds x 2 scales per model."""
+    """results/<model>/scores.csv and the image files: 2 prompts x 4 seeds x 2 scales per model."""
     results = tmp_path / "results"
     for model in models:
         (results / model / "images").mkdir(parents=True)
         rows = []
         for prompt_id, category, challenge, prompt in PROMPTS:
-            for seed in (0, 1):
+            for seed in SEEDS:
                 for w in ("1.0", "7.5"):
                     name = f"images/{prompt_id}_seed{seed}_w{w.removesuffix('.0')}.png"
                     (results / model / name).write_bytes(f"picture {model} {name}".encode())
@@ -64,11 +65,12 @@ def rate_current(session, quality=3):
 # Which pictures are rated, and in which order
 # ---------------------------------------------------------------------------------------------
 
-def test_every_scored_image_of_both_models_is_rated(tmp_path):
+def test_seeds_0_and_1_of_every_prompt_scale_and_model_are_rated(tmp_path):
     items = rate.load_items(make_results(tmp_path), ["sd15", "zimage"])
 
-    assert len(items) == 16                                   # 2 models x 2 prompts x 2 seeds x 2 scales
-    assert {item["model"] for item in items} == {"sd15", "zimage"}
+    rated = [(item["model"], item["prompt_id"], int(item["seed"]), item["w"]) for item in items]
+    assert sorted(rated) == sorted((model, prompt_id, seed, w) for model in ("sd15", "zimage")
+                                   for prompt_id, *_ in PROMPTS for seed in (0, 1) for w in ("1.0", "7.5"))
     assert all(item["path"].exists() for item in items)
 
 
