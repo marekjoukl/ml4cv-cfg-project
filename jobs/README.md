@@ -6,9 +6,9 @@ Slurm job files for the ITU HPC cluster. Submit them from the repo root.
 |---|---|---|
 | `gpu_test.job` | Checks that you can get a GPU | < 1 min |
 | `env.job` | Builds the Python environment and downloads the models (once) | ~1 h |
-| `generate_sd15.job` | Generates all Stable Diffusion 1.5 images → `results/sd15/` | ~20 min (estimate) |
-| `generate_zimage.job` | Generates all Z-Image images → `results/zimage/` | ~4 h (estimate) |
-| `score.job` | Scores the images of both models → `scores.csv`, `diversity.csv` | ~2 min (estimate) |
+| `generate_sd15.job` | Generates all Stable Diffusion 1.5 images → `results/sd15/` | ~12 min (run of 15 Dec) |
+| `generate_zimage.job` | Generates all Z-Image images → `results/zimage/` | ~2 h 40 min (run of 15 Dec) |
+| `score.job` | Scores the images of both models → `scores.csv`, `diversity.csv` | ~15 min (run of 16 Dec) |
 
 Logs (`*.out`) are written to `logs/`. Each file's header describes its inputs, outputs,
 GPU options and whether it is safe to rerun.
@@ -115,9 +115,11 @@ Later, `git -C results pull` updates the copy.
      (10 prompts × 9 scales × 4 seeds).
    - `ls results/*/images/*.tmp.png` must find nothing. A `.tmp.png` file is an image that a
      stopped job was still writing; submit the job again to finish it.
-   - The images at `w = 1` must be clearly faster than the others, roughly half the time. At
-     `w = 1` both pipelines skip the second (unconditional) prediction, so this shows that the
-     scale conversion works, also for Z-Image. For each model:
+   - For Z-Image, the images at `w = 1` must take about half the time of the others. At `w = 1`
+     the pipeline skips the second (unconditional) prediction, so this shows that the scale
+     conversion to `w - 1` works. (In the full run of 15 Dec: 13 s against 25 s.) For SD 1.5 on a
+     fast GPU the times are almost equal (0.91 s against 0.94 s): its two predictions run
+     together as one batch. That is not an error. For each model:
 
          awk -F, 'NR > 1 { k = ($7 == 1) ? "w = 1" : "w > 1"; s[k] += $12; n[k]++ }
                   END { for (k in s) printf "%s: %.1f s per image (%d images)\n", k, s[k] / n[k], n[k] }' results/sd15/generation.csv
