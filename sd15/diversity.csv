@@ -1,0 +1,91 @@
+model,prompt_id,category,challenge,w,diversity
+sd15,s1,simple,,1.0,0.2641
+sd15,s1,simple,,2.0,0.2632
+sd15,s1,simple,,3.0,0.1865
+sd15,s1,simple,,4.0,0.1896
+sd15,s1,simple,,5.0,0.17
+sd15,s1,simple,,7.5,0.1566
+sd15,s1,simple,,10.0,0.1418
+sd15,s1,simple,,15.0,0.1445
+sd15,s1,simple,,20.0,0.1389
+sd15,s2,simple,,1.0,0.2106
+sd15,s2,simple,,2.0,0.1497
+sd15,s2,simple,,3.0,0.09
+sd15,s2,simple,,4.0,0.1007
+sd15,s2,simple,,5.0,0.0804
+sd15,s2,simple,,7.5,0.0672
+sd15,s2,simple,,10.0,0.0602
+sd15,s2,simple,,15.0,0.057
+sd15,s2,simple,,20.0,0.0872
+sd15,s3,simple,,1.0,0.3613
+sd15,s3,simple,,2.0,0.1903
+sd15,s3,simple,,3.0,0.1458
+sd15,s3,simple,,4.0,0.138
+sd15,s3,simple,,5.0,0.1105
+sd15,s3,simple,,7.5,0.1143
+sd15,s3,simple,,10.0,0.1159
+sd15,s3,simple,,15.0,0.1141
+sd15,s3,simple,,20.0,0.0978
+sd15,s4,simple,,1.0,0.3447
+sd15,s4,simple,,2.0,0.2233
+sd15,s4,simple,,3.0,0.1785
+sd15,s4,simple,,4.0,0.164
+sd15,s4,simple,,5.0,0.1423
+sd15,s4,simple,,7.5,0.1048
+sd15,s4,simple,,10.0,0.0965
+sd15,s4,simple,,15.0,0.0949
+sd15,s4,simple,,20.0,0.1127
+sd15,s5,simple,,1.0,0.2188
+sd15,s5,simple,,2.0,0.1541
+sd15,s5,simple,,3.0,0.118
+sd15,s5,simple,,4.0,0.1079
+sd15,s5,simple,,5.0,0.1137
+sd15,s5,simple,,7.5,0.0871
+sd15,s5,simple,,10.0,0.077
+sd15,s5,simple,,15.0,0.0604
+sd15,s5,simple,,20.0,0.071
+sd15,c1,complex,two objects,1.0,0.2938
+sd15,c1,complex,two objects,2.0,0.2083
+sd15,c1,complex,two objects,3.0,0.1785
+sd15,c1,complex,two objects,4.0,0.1894
+sd15,c1,complex,two objects,5.0,0.2208
+sd15,c1,complex,two objects,7.5,0.2066
+sd15,c1,complex,two objects,10.0,0.1974
+sd15,c1,complex,two objects,15.0,0.155
+sd15,c1,complex,two objects,20.0,0.1708
+sd15,c2,complex,counting,1.0,0.2191
+sd15,c2,complex,counting,2.0,0.1134
+sd15,c2,complex,counting,3.0,0.073
+sd15,c2,complex,counting,4.0,0.0681
+sd15,c2,complex,counting,5.0,0.0657
+sd15,c2,complex,counting,7.5,0.0544
+sd15,c2,complex,counting,10.0,0.0628
+sd15,c2,complex,counting,15.0,0.1026
+sd15,c2,complex,counting,20.0,0.0829
+sd15,c3,complex,colour binding,1.0,0.3422
+sd15,c3,complex,colour binding,2.0,0.2611
+sd15,c3,complex,colour binding,3.0,0.2531
+sd15,c3,complex,colour binding,4.0,0.2399
+sd15,c3,complex,colour binding,5.0,0.2402
+sd15,c3,complex,colour binding,7.5,0.2276
+sd15,c3,complex,colour binding,10.0,0.1796
+sd15,c3,complex,colour binding,15.0,0.1996
+sd15,c3,complex,colour binding,20.0,0.1767
+sd15,c4,complex,spatial relation,1.0,0.3177
+sd15,c4,complex,spatial relation,2.0,0.1424
+sd15,c4,complex,spatial relation,3.0,0.0946
+sd15,c4,complex,spatial relation,4.0,0.0969
+sd15,c4,complex,spatial relation,5.0,0.0748
+sd15,c4,complex,spatial relation,7.5,0.0752
+sd15,c4,complex,spatial relation,10.0,0.0894
+sd15,c4,complex,spatial relation,15.0,0.0808
+sd15,c4,complex,spatial relation,20.0,0.0977
+sd15,c5,complex,text rendering,1.0,0.4749
+sd15,c5,complex,text rendering,2.0,0.3066
+sd15,c5,complex,text rendering,3.0,0.2527
+sd15,c5,complex,text rendering,4.0,0.2416
+sd15,c5,complex,text rendering,5.0,0.2031
+sd15,c5,complex,text rendering,7.5,0.1989
+sd15,c5,complex,text rendering,10.0,0.1313
+sd15,c5,complex,text rendering,15.0,0.0864
+sd15,c5,complex,text rendering,20.0,0.1244

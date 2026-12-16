@@ -1,0 +1,13 @@
+{
+  "model": "sd15",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "device": "cuda",
+  "images": 360,
+  "prompts": 10,
+  "mean_similarity_own_prompt": 0.2956,
+  "mean_similarity_other_prompts": 0.1736,
+  "sanity_check": "passed",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0",
+  "slurm_job_id": "230812"
+}
