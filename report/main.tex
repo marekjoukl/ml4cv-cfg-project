@@ -1,4 +1,4 @@
-% Report for the ML4CV exam project, topic 4. Introduction, Methods and the experimental setup are
+% Report for the ML4CV exam project, topic 4. Introduction, Methods and Experiments are
 % written. Every list that is left says what that section must contain: replace it with text.
 %
 % Rules from the course (project description):
@@ -8,8 +8,8 @@
 %
 % Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
 %         IEEEtran.cls is from the course template. IEEEtran.bst (the reference style, version 1.14)
-%         is from CTAN, so that the folder also builds with a small TeX installation. The folder can
-%         be uploaded to Overleaf as it is.
+%         is from CTAN, so that the folder also builds with a small TeX installation. For Overleaf,
+%         upload this folder and put the figures/ folder inside it.
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -18,6 +18,8 @@
 \usepackage{url}
 \usepackage{xcolor}
 \usepackage{booktabs}
+% The figures are the output of analyze.py. For Overleaf, upload the figures/ folder into this one.
+\graphicspath{{../figures/}{figures/}}
 \begin{document}
 
 \title{Investigating Classifier-Free Guidance in Text-to-Image Diffusion Models}   % working title
@@ -135,13 +137,48 @@ Both models use the same guidance scales: $w = 1$, 2, 3, 4, 5, 7.5, 10, 15 and 2
 We generate all images on one NVIDIA A100 GPU (40\,GB) of the ITU HPC cluster, with Stable Diffusion~1.5 in float16 and Z-Image in bfloat16. We turn off the safety checker of Stable Diffusion~1.5, which can black out harmless images. Generating the images took 6 minutes for Stable Diffusion~1.5 and 2.4 hours for Z-Image. Every image file stores the settings that made it, and the code is public.\footnote{\url{https://github.com/marekjoukl/ml4cv-cfg-project}} We use PyTorch 2.14.1, Diffusers 0.43.0 and Transformers 5.23.0~\cite{diffusers,wolf2020transformers}.
 
 \subsection{Results}
-\begin{itemize}
-  \item Figure: alignment, diversity, saturation and rated quality against $w$, for both models.
-  \item Figure: simple against complex prompts.
-  \item Figure: share of correct images against $w$ for each kind of complex prompt.
-  \item Figure: one image grid (seeds by scales).
-  \item Check of the metric (own prompt against other prompts), agreement between the raters, and the best $w$ by the rule we fixed before the results.
-\end{itemize}
+
+\subsubsection{Check of the measure}
+As a first step, we want to see whether CLIP can associate images with their prompts. For each image, we compute the cosine similarity with its own prompt and the average similarity with the other nine prompts. Overall, the former is 0.296 for Stable Diffusion~1.5 (SD) and 0.303 for Z-Image, both higher than the latter (0.174 and 0.171). Only two of the 720 images, both from Z-Image at $w = 1$, have a lower similarity with their own prompt than with the others. The gap is similar for the two models, so SD does not appear to benefit from using its own CLIP text encoder. This is an easy test, because our ten prompts refer to different topics, so it only demonstrates that CLIP can recognise what is inside an image, and it provides no information regarding quantities and locations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{measures.pdf}
+\caption{The measures against the guidance scale $w$ (logarithmic axis). Lines show the mean over the prompts, bands the standard error over the prompts. Quality and correctness are rated on seeds 0 and 1, correctness only for the complex prompts.}
+\label{fig:measures}
+\end{figure*}
+
+\subsubsection{Alignment}
+As shown in Fig.~\ref{fig:measures}, the greatest improvement in alignment occurs between $w = 1$ and $w = 2$. The mean CLIPScore increases from 0.647 to 0.726 for SD and from 0.698 to 0.762 for Z-Image, and for both models the score improves for nine of the ten prompts. This initial improvement accounts for around 71\% of the total improvement up to $w = 7.5$ for SD and 83\% for Z-Image. Beyond this point, SD continues to improve slowly up to $w = 5$, while Z-Image is already near its highest score. Further increasing $w$ from 7.5 to 20 produces little change ($+0.001$ for SD and $-0.009$ for Z-Image), less than the standard error across prompts (between 0.013 and 0.020). Z-Image scores higher than SD at $w = 1$ (0.698 vs 0.647), but the difference nearly disappears at $w = 20$ (0.767 vs 0.760).
+
+\subsubsection{Diversity}
+The average distance between the images generated from the four seeds decreases with increasing $w$ (Fig.~\ref{fig:measures}). For SD it falls from 0.305 at $w = 1$ to 0.115 at $w = 10$, and for Z-Image from 0.280 to 0.084. This is expected, because a higher $w$ causes the model to adhere more closely to the prompt. More than half of this decrease occurs between $w = 1$ and $w = 2$, the same range where alignment improves most. Up to $w = 15$, Z-Image gives less varied images than SD, with a distance between 8\% and 27\% lower. However, the distance of Z-Image begins to increase again after $w = 10$, whereas SD remains largely unchanged, and at $w = 20$ the two models have almost the same value (0.117 and 0.116). Most of this increase comes from two prompts, the giraffe with the toaster and the sailboat.
+
+\subsubsection{Colour saturation}
+Unlike CLIPScore, colour saturation keeps increasing up to $w = 20$ for both models (Fig.~\ref{fig:measures}). For Z-Image, there is a rapid increase up to $w = 4$ (from 0.314 to 0.471), followed by a slower progression until $w = 10$ (0.499). Afterwards, saturation grows faster again and reaches 0.580. For SD, it increases more steadily, by around 0.014 per unit of $w$ up to $w = 5$ and then by 0.013 until $w = 20$, where it reaches 0.494. Z-Image has a higher saturation at all scales. Between $w = 7.5$ and $w = 20$, where CLIPScore remains largely unchanged, saturation still increases by 0.149 for SD and by 0.088 for Z-Image. Contrast behaves differently for the two models at low $w$. For Z-Image, it is initially 0.208 and decreases slightly to 0.200 at $w = 2$ and $w = 3$ before increasing. For SD, it remains at 0.200 up to $w = 2$ and then increases at each subsequent scale. From $w = 3$ onwards, contrast increases at a similar rate for both models, though SD remains slightly higher (0.279 vs 0.264 at $w = 20$).
+
+\subsubsection{Best scale for alignment}
+As described in Section~\ref{sec:methods}, the best scale for alignment is the smallest $w$ that achieves 95\% of the total improvement in CLIPScore from $w = 1$ to the maximum. For SD this occurs at $w = 5$ and for Z-Image at $w = 7.5$. Neither of these values is highly reliable. For SD, the scores remain close to the 0.756 threshold (between 0.753 and 0.762) for all scales from $w = 5$ to $w = 20$, and the standard error (0.014 to 0.020) is greater than the variations between them. For Z-Image, only $w = 7.5$ exceeds the 0.772 threshold. However, at $w = 2$ the score is just 0.014 short of the maximum, so we cannot conclude that Z-Image requires a larger scale than SD.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{grid_sd15_c1.jpg}\\[2pt]
+\includegraphics[width=0.75\textwidth]{grid_zimage_c1.jpg}
+\caption{All images for the prompt ``a photo of a giraffe and a toaster'': Stable Diffusion~1.5 (top) and Z-Image (bottom).}
+\label{fig:grid}
+\end{figure*}
+
+\subsubsection{Simple and complex prompts}
+Comparing the CLIPScore of simple and complex prompts, we see that without guidance ($w = 1$) complex prompts yield lower scores than simple ones: 0.635 vs 0.658 for SD and 0.681 vs 0.715 for Z-Image (Fig.~\ref{fig:simplecomplex} in the appendix). From $w = 3$ for SD and $w = 2$ for Z-Image, however, complex prompts always produce slightly higher scores (by at most 0.045). Between $w = 1$ and $w = 7.5$, complex prompts also achieve greater improvements: 0.130 vs 0.094 for SD and 0.117 vs 0.038 for Z-Image. This suggests that guidance is more useful for complex prompts. But not all elements of such prompts appear in the generated images. For example, the score of the giraffe with the toaster improves by 0.058 for SD, and the giraffe becomes clearer as $w$ increases (Fig.~\ref{fig:grid}, top), but the raters never identified both items in any of the images they assessed. For SD, the ``HELLO'' sign achieves the largest improvement ($+0.212$), and for Z-Image it is the giraffe with the toaster ($+0.240$). On the other hand, for Z-Image the four apples maintain their score ($-0.002$), since they were already correct at $w = 1$, and the score of the sunflower decreases slightly ($-0.020$), so guidance does not raise the score of every prompt. With only five prompts in each category, this comparison is just indicative.
+
+\subsubsection{Rated quality}
+We also scored the images of two seeds for visual quality, on a scale from 1 to 5, without seeing which model and scale had been used. For both models, the mean scores initially increase and then decrease (Fig.~\ref{fig:measures}). For SD, they go from 1.50 at $w = 1$ to a maximum of 2.63 at $w = 7.5$ and then fall to 2.30 at $w = 20$. Between $w = 4$ and $w = 10$ the scores are roughly constant (2.57 to 2.63), so we cannot precisely identify where the maximum occurs. Z-Image shows a much more marked variation: it starts at 2.50, peaks at 4.05 at $w = 5$ and declines to 3.03 at $w = 20$. Unlike CLIPScore, which plateaus at high $w$, here we see a reduction in image quality, more marked for Z-Image than for SD. Z-Image, the newer and larger model, is rated higher than SD at all scales. Even the maximum score of SD (2.63) is only just higher than the score of Z-Image without guidance (2.50), so while guidance does help SD, it does not close the gap between the two models. Some of us were more stringent than others (mean scores of 3.16, 2.89 and 2.79), but overall the three sets of scores follow a similar pattern.
+
+\subsubsection{Correct images}
+For the five complex prompts, we also answered a yes/no question that indicates whether the image is correct, for instance whether the correct number of items is present. For SD, just 7\% of the answers are ``yes'' at $w = 1$. This proportion peaks at 40\% at $w = 7.5$ and then declines to 23\% at $w = 20$ (Fig.~\ref{fig:measures}), so even at its best scale more than half of the answers are ``no''. For Z-Image, the proportion starts at 53\%, rises to 83\% at $w = 2$ and reaches 100\% at $w = 4$. After that it remains close to 100\%, except for a small dip to 90\% at $w = 10$ due to one image where the sign displays ``HIELLO''. The prompts are not equally difficult for SD (Fig.~\ref{fig:challenges} in the appendix). Of the 54 answers for each prompt, none are ``yes'' for the giraffe with the toaster, 12 for the blue backpack with the yellow umbrella, 16 for the cup to the left of the laptop and 22 for the four apples. Just 7 are ``yes'' for the ``HELLO'' sign, despite this prompt achieving the greatest increase in CLIPScore for SD. For Z-Image, every prompt receives at least 45 ``yes'' out of 54, and from $w = 4$ onwards both the giraffe and the toaster are present in all the rated images (Fig.~\ref{fig:grid}, bottom). Moreover, for SD a high $w$ can cause a correct image to become incorrect. For one of the two rated seeds, all three raters found the cup in the correct location between $w = 3$ and $w = 7.5$, but none of them did from $w = 10$ onwards.
+
+\subsubsection{Rater agreement}
+As all three of us rated the same set of 360 images, we can analyse our level of agreement. For the yes/no question, two raters give the same answer in 92\% of the cases on average, and all three agree on 158 of the 180 images. Quality ratings are more subjective, and here our level of agreement is more modest. On average, pairs of raters differ by 0.76 points, and in 85\% of the comparisons they differ by no more than 1 point. Spearman's rank correlation is 0.62, indicating that we generally rank the images in a similar way. Part of this comes from the gap between the two models, as we all rate Z-Image higher than SD. Within each model, the correlation falls to 0.47 for SD and 0.44 for Z-Image.
 
 
 \section{Discussion}
@@ -168,5 +205,23 @@ State which AI tools we used and for what. Check the course rules for the requir
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
+
+
+\appendix[Additional Figures]
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{simple_complex.pdf}
+\caption{CLIPScore of the simple and the complex prompts against $w$. Bands show the standard error over the five prompts of each group.}
+\label{fig:simplecomplex}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{correct_by_challenge.pdf}
+\caption{Share of correct images for each kind of complex prompt. Each panel has only one prompt and two rated seeds, so the bands (standard error over the seeds) are wide.}
+\label{fig:challenges}
+\end{figure*}
+
 
 \end{document}

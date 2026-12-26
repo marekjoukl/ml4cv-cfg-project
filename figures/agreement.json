@@ -1,0 +1,6 @@
+{
+  "raters": 3,
+  "quality_mean_difference": 0.7574,
+  "quality_rank_correlation": 0.6191,
+  "correct_same_answer": 0.9185
+}
