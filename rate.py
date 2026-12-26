@@ -218,7 +218,7 @@ def main():
 
     name = clean_name(args.name)
     session = Session(name, load_items(args.results, args.models), Path(args.ratings) / f"{name}.csv")
-    page = Path(__file__).with_name("rating_page.html").read_text(encoding="utf-8")
+    page = Path(__file__).with_name("rating_page.html").read_text()
     server = HTTPServer(("127.0.0.1", args.port), make_handler(session, page))    # 127.0.0.1: this computer only
 
     url = f"http://127.0.0.1:{args.port}/"
