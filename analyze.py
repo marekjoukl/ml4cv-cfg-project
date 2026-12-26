@@ -218,7 +218,11 @@ def save(fig, out, name):
 
 
 def figure_measures(out, scores, diversity, ratings, models):
-    """Small panels side by side: one measure each, the same two lines in every panel."""
+    """Small panels, three in a row: one measure each, the same two lines in every panel.
+
+    The figure is as wide as the text of a two-column IEEE page (7.16 inches), so LaTeX does not
+    shrink it and the text stays readable.
+    """
     panels = [(mean_by_scale(scores, "clip_score"), "CLIPScore (alignment)"),
               (mean_by_scale(diversity, "diversity"), "Diversity between seeds"),
               (mean_by_scale(scores, "saturation"), "Colour saturation")]
@@ -226,8 +230,10 @@ def figure_measures(out, scores, diversity, ratings, models):
         panels.append((mean_by_scale(per_image(ratings, "quality"), "quality"), "Rated quality (1 to 5)"))
         panels.append((mean_by_scale(correct_answers(ratings), "correct"), "Correct images (complex prompts)"))
     scales = sorted(scores["w"].unique())
-    fig, axes = plt.subplots(1, len(panels), figsize=(2.35 * len(panels), 2.1), squeeze=False)
-    for ax, (table, title) in zip(axes[0], panels):
+    columns = 3
+    rows = -(-len(panels) // columns)                            # rounded up
+    fig, axes = plt.subplots(rows, columns, figsize=(7.16, 2.0 * rows), squeeze=False)
+    for ax, (table, title) in zip(axes.flat, panels):
         draw_lines(ax, table, scales, models)
         ax.set_title(title, loc="left")
         ax.set_xlabel("guidance scale w")
@@ -236,7 +242,13 @@ def figure_measures(out, scores, diversity, ratings, models):
         if title.startswith("Correct images"):
             as_share(ax)
     handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(models), frameon=False)
+    free = axes.flat[len(panels):]
+    for ax in free:
+        ax.axis("off")
+    if len(free):                                                 # the legend goes into the empty place
+        free[0].legend(handles, labels, loc="center", frameon=False)
+    else:
+        fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(models), frameon=False)
     fig.tight_layout()
     save(fig, out, "measures")
 
