@@ -40,11 +40,11 @@ Per model: 10 prompts × 9 scales × 4 seeds = 360 images.
 | Prompts | done, frozen | |
 | Generate images | done: 360 images per model, on the `results` branch | Rafael |
 | Scoring (`score.py`, `jobs/score.job`) | done: `scores.csv` and `diversity.csv` per model, on the `results` branch | Rafael |
-| Manual checks (correctness, quality rating) | **next step**: everyone rates with `rate.py` | all |
-| Analysis + plots (`analyze.py`) | written and tested with practice data; runs when the ratings exist | |
-| Report | outline in `report/main.tex`; text to do | all |
+| Manual checks (correctness, quality rating) | done: all three of us rated the same 360 images, in `ratings/` | all |
+| Analysis + plots (`analyze.py`) | done: the output is in `figures/` | |
+| Report | all sections are written in `report/main.tex`; **next step**: the final review | all |
 
-The next step is the rating: see [Rating the images by eye](#rating-the-images-by-eye). To get the
+How we rated is in [Rating the images by eye](#rating-the-images-by-eye). To get the
 images, see [Looking at the images](jobs/README.md#looking-at-the-images).
 
 ## Running
@@ -134,7 +134,7 @@ weight. The band in the figures is the standard error of that average.
 | `analyze.py` | Makes the tables and figures of the report from the scores and ratings |
 | `figures/` | The output of `analyze.py`; commit it when the numbers are final |
 | `ratings/` | One file of ratings per rater (made by `rate.py`) |
-| `report/` | The report in the course's LaTeX template. `main.tex` is an outline for now. |
+| `report/` | The report in the course's LaTeX template. `main.tex` has the text. |
 | `jobs/` | Cluster jobs, and the procedure for the full run in `jobs/README.md` |
 | `tests/` | Tests for `generate.py`, `score.py`, `rate.py`, `analyze.py` and `jobs/push_results.sh` |
 | `presentation/` | Slides from the project sharing round (3 Dec). They show an earlier plan: the scale lists are out of date, and `index.html` also has the old prompts. |
