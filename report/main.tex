@@ -1,5 +1,4 @@
-% Report for the ML4CV exam project, topic 4. Introduction, Methods and Experiments are
-% written. Every list that is left says what that section must contain: replace it with text.
+% Report for the ML4CV exam project, topic 4. All sections are written.
 %
 % Rules from the course (project description):
 %   - at most 6 pages, with figures and tables; references and appendix do not count
@@ -47,7 +46,7 @@ rafro@itu.dk}
 \thispagestyle{plain}
 
 \begin{abstract}
-Write this last, in 4 to 6 sentences: the question, what we did, the main result, the main limit.
+We study how the guidance scale $w$ of classifier-free guidance (CFG) changes the images of two models: Stable Diffusion~1.5, an older U-Net model, and Z-Image, a recent transformer model. We use 10 prompts, 9 scales from 1 to 20 and 4 seeds, and we measure how well each image matches its prompt (CLIPScore), how different the images of the four seeds are, and the colour saturation; we also rate quality and correctness by eye. For both models, most of the change happens from $w = 1$ to $w = 2$: the images match the prompt better and become less varied. Above $w = 2$, the match with the prompt stays almost the same, the colours get stronger, and the quality falls after its best value at $w = 7.5$ for Stable Diffusion~1.5 and $w = 5$ for Z-Image. Stronger guidance fixes hard prompts, such as counting and text, only for Z-Image: Z-Image is correct on almost all images from $w = 4$, and Stable Diffusion~1.5 is correct on at most 40\%. We use only one prompt for each challenge and the raters are the authors, so the results are indicative.
 \end{abstract}
 
 
@@ -183,24 +182,28 @@ As all three of us rated the same set of 360 images, we can analyse our level of
 
 \section{Discussion}
 \label{sec:discussion}
-\begin{itemize}
-  \item What we expected and what we saw. Where is the turning point, and is it the same for both models?
-  \item What guidance fixes and what it does not (counting, position, text).
-  \item Limits: one prompt for each kind of complex prompt, 4 seeds (2 of them rated by eye), CLIP is weak on counting and position, the two models differ in more than their network, the raters are the authors.
-  \item Cost: with guidance, every step needs two predictions. Measured on the A100: Z-Image 13~s per image at $w = 1$ against 25~s at $w > 1$; SD~1.5 0.91~s against 0.94~s, probably because diffusers runs the two predictions as one batch of two and the small U-Net leaves the GPU partly idle.
-\end{itemize}
+
+Our results match the usual description of CFG~\cite{ho2022cfg,saharia2022imagen}. For both models, most of the change happens from $w = 1$ to $w = 2$: CLIPScore rises the most and diversity falls the most. Above $w = 2$, CLIPScore stays almost the same, saturation and contrast keep rising, and quality first rises and then falls. The best $w$ for quality is 7.5 for SD and 5 for Z-Image. 7.5 is the default for SD, and the Z-Image card recommends 4 to 6, so both best values are close to the usual settings. Above its best $w$, the quality of Z-Image falls more than the quality of SD: from 4.05 at $w = 5$ to 3.03 at $w = 20$ for Z-Image, and from 2.63 at $w = 7.5$ to 2.30 at $w = 20$ for SD. For SD, quality is almost the same from $w = 4$ to $w = 10$, so SD has a range of good values and not one best $w$.
+
+CLIPScore alone is not enough to choose $w$. From $w = 7.5$ to $w = 20$, CLIPScore stays the same, but the quality falls and the colours get stronger. CLIP checks whether the image shows what the prompt says. CLIP does not check for burned colours or distortion. So if we choose $w$ by CLIPScore only, we can choose a $w$ that is too high. Diversity is also misleading at high $w$. For Z-Image, the images of the four seeds become more different again above $w = 10$, but the quality falls at the same time, so the higher diversity does not mean better images. The higher diversity may come from defects that are different for each seed, but we did not check this.
+
+Guidance helps with hard prompts only if the model can already make the correct image. Z-Image is correct in 53\% of the answers at $w = 1$, and in almost all answers from $w = 4$. SD is correct in at most 40\% of the answers (at $w = 7.5$). SD never makes both the giraffe and the toaster, and SD almost never writes ``HELLO'' correctly. CFG only pushes the image further in the direction of the prediction with the prompt (Eq.~\ref{eq:cfg}). If the prediction with the prompt does not contain the second object or the correct letters, a larger $w$ cannot add them. A too large $w$ can also make a correct image wrong. For one seed, SD puts the cup to the left of the laptop from $w = 3$ to $w = 7.5$, but not from $w = 10$. For SD, the ``HELLO'' prompt has the largest rise in CLIPScore of all prompts, but only 7 of 54 answers are ``yes''. So CLIP seems to give a higher score to any sign with letters, even when the word is wrong.
+
+Guidance also costs time, because each step needs two predictions instead of one. For Z-Image on the A100, the time per image almost doubles: 13~s at $w = 1$ and 25~s at $w > 1$. For SD, the time stays almost the same: 0.91~s and 0.94~s. Diffusers runs the prediction with the prompt and the prediction without the prompt together, as one batch. The U-Net of SD is much smaller than the transformer of Z-Image, so one SD prediction probably does not use the full GPU, and the second SD prediction costs almost nothing. For a large model such as Z-Image, guidance doubles the time, and the time is the same for every $w > 1$.
+
+Our study has limits. First, we use only one prompt for each challenge, so the result for a challenge, for example counting, can depend on the prompt that we chose. Second, we use four seeds and rate only seeds 0 and 1 by eye, so each rated mean for one prompt and scale comes from only two images. Third, CLIP ViT-B/32 is weak at counting and at positions, so for the complex prompts the ratings are more reliable than CLIPScore. Fourth, SD and Z-Image differ in training data, text encoder, resolution and sampler, not only in their network, so we cannot say which difference causes which result. Last, the raters are the authors. The rating page did not show the model or the scale, but the images of SD and Z-Image often look different, so a rater could sometimes guess the model. The quality ratings are also noisy: within one model, the rank correlation between raters is only 0.47 for SD and 0.44 for Z-Image.
 
 
 \section{Conclusions}
 \label{sec:conclusions}
-\begin{itemize}
-  \item The answers to the three questions, in three or four sentences.
-  \item What we would do next.
-\end{itemize}
+
+We studied how the guidance scale $w$ changes the images of Stable Diffusion~1.5 and Z-Image. These are our answers to the three questions. (1) Most of the change happens from $w = 1$ to $w = 2$: alignment rises and diversity falls. Above $w = 2$, alignment stays almost the same, saturation keeps rising, and quality first rises and then falls. (2) There is no single best $w$, but a range of good values: about 5 to 7.5 for SD and 4 to 7.5 for Z-Image. Both ranges include the usual defaults (7.5 for SD, 4 to 6 for Z-Image). Z-Image reaches its best quality at a lower $w$ than SD, and Z-Image loses more quality above its best $w$. (3) Stronger guidance fixes hard prompts only when the model can already make the correct image. Z-Image is correct on almost all rated images from $w = 4$, but SD is correct on at most 40\%, and a too large $w$ can make a correct SD image wrong. CLIPScore does not see the loss of quality at high $w$, so CLIPScore should not be the only measure for choosing $w$.
+
+In future work, we would use more prompts for each challenge and more seeds. We would check correctness automatically with an object detector, as GenEval does~\cite{ghosh2023geneval}, so that we can check more images. We would also ask raters who are not the authors.
 
 
 \section*{Use of AI Tools}
-State which AI tools we used and for what. Check the course rules for the required form.
+Generative AI (mainly Claude) was used to help with editing parts of the text, writing and checking the code, and brainstorming ideas.
 
 
 \bibliographystyle{IEEEtran}
