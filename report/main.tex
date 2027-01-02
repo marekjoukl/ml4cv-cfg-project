@@ -71,7 +71,7 @@ To answer them, we generate 720 images with Stable Diffusion~1.5 and Z-Image: 10
 \label{sec:methods}
 
 \subsection{Classifier-free guidance}
-A diffusion model is trained to predict the noise in a noisy image, given the prompt. For CFG, the prompt is replaced by an empty prompt $\varnothing$ in a small share of the training examples, so the same network can predict both with the prompt $c$ and without it. During sampling, it does both at every step and combines the two predictions~\cite{ho2022cfg}:
+A diffusion model is trained to predict the noise in a noisy image, given the prompt. For CFG, the prompt is replaced by an empty prompt $\varnothing$ in a small share of the training examples, so the same network can predict both with the prompt $c$ and without it. During sampling, it does both at every step and combines the two predictions~\cite{ho2022cfg,saharia2022imagen}:
 \begin{equation}
   \tilde{\epsilon} = \epsilon_{\varnothing} + w \, (\epsilon_{c} - \epsilon_{\varnothing}) .
   \label{eq:cfg}
@@ -89,7 +89,7 @@ Stable Diffusion~1.5 is a latent diffusion model from 2022~\cite{rombach2022ldm}
 Z-Image is a 6B-parameter diffusion transformer from 2025. Its text tokens and image tokens form one sequence that passes through the same transformer blocks (``single stream''), and its text encoder is a Qwen3 language model. It is a flow-matching model~\cite{lipman2023flow}: the network predicts a velocity that moves the sample from noise towards an image, and the pipeline follows this velocity with an Euler solver. We use 30 steps, inside the recommended range of 28 to 50, at $1024 \times 1024$. We use the undistilled base model on purpose: the distilled Z-Image-Turbo is made to work in 8 steps without CFG, so it cannot show the effect of $w$~\cite{zimage2025,zimagecard}.
 
 \subsection{Measures}
-We measure how well an image matches its prompt with CLIPScore: 2.5 times the cosine similarity between the CLIP embeddings of the image and of the prompt, with negative values set to 0. To check that the measure works, we compare the similarity of each image to its own prompt with its similarity to the other nine prompts. CLIP is weak at counting and at spatial relations, and it does not measure image quality, so we also check correctness and quality by eye. We compute CLIPScore with CLIP ViT-B/32, which is not the CLIP model inside Stable Diffusion~1.5~\cite{radford2021clip,hessel2021clipscore}.
+We measure how well an image matches its prompt with CLIPScore: 2.5 times the cosine similarity between the CLIP embeddings of the image and of the prompt, with negative values set to 0. To check that the measure works, we compare the similarity of each image to its own prompt with its similarity to the other nine prompts. CLIP is weak at counting and at spatial relations~\cite{radford2021clip,ghosh2023geneval}, and it does not measure image quality, so we also check correctness and quality by eye. We compute CLIPScore with CLIP ViT-B/32, which is not the CLIP model inside Stable Diffusion~1.5~\cite{radford2021clip,hessel2021clipscore}.
 
 To measure diversity, we compute the mean cosine distance ($1 - \cos$) between the CLIP image embeddings of the four seeds (six pairs), for each model, prompt and scale. A value of 0 means that CLIP sees the same image four times.
 
